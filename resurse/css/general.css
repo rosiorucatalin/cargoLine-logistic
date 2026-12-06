@@ -1,0 +1,408 @@
+/* 1. RESETARE DE BAZA & TRANZITIE FONT-SIZE PE HTML */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  transition: font-size 0.3s ease;
+}
+
+/*2. SCHEMA CROMATICA SI SPATIERI DEFINITE IN BODY */
+body {
+  --culoare-fundal: #120c06;
+  --culoare-card: #453524;
+  --culoare-border: #786857;
+  --culoare-text-secundar: #aba095;
+  --culoare-text-principal: #deb995;
+  --culoare-highlight: #deb995;
+
+  --spatiere-pagina: 2rem;
+  --spatiere-grid: 1.2rem;
+
+  background-color: var(--culoare-fundal);
+  color: var(--culoare-text-principal);
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.6;
+  padding-left: var(--spatiere-pagina);
+  padding-right: var(--spatiere-pagina);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+/*3. DESIGN GENERAL (HEADER, FOOTER, CARDURI, IMAGINI, LINKURI) */
+header,
+footer,
+.zona-grid {
+  background-color: var(--culoare-card);
+  border: 2px solid var(--culoare-border);
+  border-radius: 0.6rem;
+  padding: 1.2rem 1.5rem;
+}
+
+header {
+  margin-bottom: var(--spatiere-grid);
+}
+
+footer {
+  margin-top: var(--spatiere-grid);
+  color: var(--culoare-text-secundar);
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--culoare-highlight);
+}
+
+h2 {
+  font-size: 1.35rem;
+  color: var(--culoare-highlight);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--culoare-border);
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: var(--culoare-text-principal);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+details {
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+
+dd {
+  margin-left: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--culoare-text-secundar);
+}
+
+blockquote {
+  border-left: 4px solid var(--culoare-highlight);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--culoare-text-secundar);
+}
+
+a {
+  color: var(--culoare-highlight);
+  text-decoration: underline;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--culoare-text-secundar);
+}
+
+/* Imagini responsive ca sa nu iasa niciodata din container */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--culoare-text-secundar);
+  margin-top: 0.4rem;
+}
+
+/* Animatie discreta pe zona 1 (se va dezactiva pe ecran mic) */
+@keyframes aparitieLina {
+  from {
+    opacity: 0.75;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animatie-intrare {
+  animation: aparitieLina 0.8s ease-out;
+}
+
+/* 4. LAYOUT RESPONSIVE - CSS GRID (ECRAN MARE) */
+#grid-pagina {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--spatiere-grid);
+  grid-template-areas:
+    "z1 z1 z1"
+    "z3 z2 z4"
+    "z5 z2 z4"
+    "z5 z6 z7"
+    "z8 z8 z8";
+}
+
+#prezentare {
+  grid-area: z1;
+}
+#tarife {
+  grid-area: z2;
+}
+#evenimente {
+  grid-area: z3;
+}
+#anunturi {
+  grid-area: z4;
+}
+#utilizatori-online {
+  grid-area: z5;
+}
+#statistici {
+  grid-area: z6;
+}
+#date-server {
+  grid-area: z7;
+}
+#diverse {
+  grid-area: z8;
+}
+
+.zona-grid {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* 5. STILIZARE TABEL (ZONA 2)*/
+.container-tabel {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.tabel-rotunjit {
+  display: inline-block;
+  min-width: 100%;
+  border: 2px solid var(--culoare-border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+/* Captiunea pozitionata SUB tabel */
+caption {
+  caption-side: bottom;
+  margin-top: 0.6rem;
+  padding: 0.4rem;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--culoare-text-secundar);
+}
+
+/* Coloane alternate (pare vs impare) */
+col.col-impar {
+  background-color: var(--culoare-card);
+}
+
+col.col-par {
+  background-color: var(--culoare-fundal);
+}
+
+th,
+td {
+  border: 1px solid var(--culoare-border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+thead th,
+tfoot td {
+  background-color: var(--culoare-fundal);
+  color: var(--culoare-highlight);
+  font-weight: 700;
+}
+
+/* Tranzitie pe rand la hover */
+tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--culoare-border);
+}
+
+/* Culoare diferita pe celula exacta sub cursor */
+tbody td:hover {
+  background-color: var(--culoare-highlight);
+  color: var(--culoare-fundal);
+  font-weight: 700;
+}
+
+/* 6. STILIZARE TABURI PENTRU IFRAME (FLEXBOX)*/
+.container-iframe {
+  max-width: 650px;
+  margin-bottom: 1.5rem;
+}
+
+.container-iframe iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 5px solid var(--culoare-border);
+  background-color: var(--culoare-fundal);
+}
+
+.taburi-iframe {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.taburi-iframe a {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  background-color: var(--culoare-fundal);
+  color: var(--culoare-text-principal);
+  border: 3px solid var(--culoare-border);
+  border-top: none;
+  border-radius: 0 0 0.75rem 0.75rem;
+  box-shadow: inset 0 4px 8px var(--culoare-card);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    padding-top 0.3s ease;
+}
+
+.taburi-iframe a:hover {
+  background-color: var(--culoare-highlight);
+  color: var(--culoare-fundal);
+  padding-top: 0.8rem;
+}
+
+/* 7. BUTON LINK-TOP (PARANTEZE + TRIUNGHI, FARA IMAGINI) */
+#link-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  background-color: var(--culoare-card);
+
+  border-left: 4px solid var(--culoare-border);
+  border-right: 4px solid var(--culoare-border);
+  border-top: none;
+  border-bottom: none;
+  border-radius: 50%;
+
+  opacity: 0.55;
+  text-decoration: none;
+  transition:
+    opacity 0.4s ease,
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+}
+
+#triunghi {
+  width: 0;
+  height: 0;
+  border-top: none;
+  border-left: 0.65rem solid transparent;
+  border-right: 0.65rem solid transparent;
+  border-bottom: 0.95rem solid var(--culoare-text-secundar);
+  transition:
+    transform 0.4s ease,
+    border-bottom-color 0.4s ease;
+}
+
+#link-top:hover {
+  opacity: 1;
+  border-left-color: var(--culoare-highlight);
+  border-right-color: var(--culoare-highlight);
+  background-color: var(--culoare-fundal);
+}
+
+#link-top:hover #triunghi {
+  transform: translateY(-4px);
+  border-bottom-color: var(--culoare-highlight);
+}
+
+/*8. ECRAN MEDIU (701px - 1100px): 2 COLOANE + FONT 15px*/
+@media screen and (max-width: 1100px) {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    --spatiere-pagina: 1rem;
+    --spatiere-grid: 0.9rem;
+  }
+
+  #grid-pagina {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "z1 z1"
+      "z2 z2"
+      "z3 z4"
+      "z5 z6"
+      "z7 z7"
+      "z8 z8";
+  }
+}
+
+/* 9. ECRAN MIC (<= 700px): 1 COLOANA + FONT 14px + FARA ANIMATII*/
+@media screen and (max-width: 700px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    --spatiere-pagina: 0.5rem;
+    --spatiere-grid: 0.7rem;
+  }
+
+  #grid-pagina {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "z1"
+      "z2"
+      "z3"
+      "z4"
+      "z5"
+      "z6"
+      "z7"
+      "z8";
+  }
+
+  .animatie-intrare {
+    animation: none !important;
+  }
+}

@@ -15,6 +15,20 @@
     <title>
       CargoLine Logistic - Transport Rutier de Marfa &amp; Expeditii
     </title>
+    <!-- Font extern Google Fonts (Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Iconuri Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- Fisierul nostru principal de stil -->
+    <link rel="stylesheet" href="./resurse/css/general.css" />
     <link
       rel="icon"
       type="image/png"
@@ -34,7 +48,8 @@
   <body>
     <header>
       <hgroup>
-        <h1>CargoLine Logistic</h1>
+        <!-- Icon static Font Awesome langa titlu -->
+        <h1><i class="fa-solid fa-truck-fast"></i> CargoLine Logistic</h1>
         <p>
           Transport rutier de marfa, grupaj paletizat si expeditii
           internationale
@@ -53,13 +68,16 @@
           </li>
           <li><a href="produse.html">Servicii si Flota</a></li>
           <li><a href="despre.html">Despre Noi</a></li>
-          <li><a href="cos.html">Cos Rezevari</a></li>
+          <li><a href="cos.html">Cos Rezervari</a></li>
           <li><a href="profil.html">Contul Meu</a></li>
         </ul>
       </nav>
     </header>
-    <main>
-      <section id="prezentare">
+
+    <!-- Containerul GRID cu cele 8 zone -->
+    <main id="grid-pagina">
+      <!-- ZONA 1: Prezentare (F-pattern) -->
+      <section id="prezentare" class="zona-grid animatie-intrare">
         <h2>Despre activitatea CargoLine Logistic</h2>
 
         <p>
@@ -72,11 +90,13 @@
         </p>
 
         <p>
-          <strong
-            >Atentie: Toate rezervarile pentru transport intern si international
+          <!-- Icon animat Font Awesome -->
+          <strong>
+            <i class="fa-solid fa-triangle-exclamation fa-beat"></i>
+            Atentie: Toate rezervarile pentru transport intern si international
             beneficiaza de monitorizare GPS in timp real si asigurare CMR
-            inclusa!</strong
-          >
+            inclusa!
+          </strong>
         </p>
 
         <blockquote>
@@ -119,7 +139,7 @@
         </p>
         <p>
           Pentru regulile privind timpii de conducere si odihna ai soferilor
-          profesioniști, consultati sectiunea dedicata la adresa:
+          profesionisti, consultati sectiunea dedicata la adresa:
           <a
             href="https://europa.eu/youreurope/business/dealing-with-customers/transport/road-transport/index_ro.htm#driving-time"
             target="_blank"
@@ -136,6 +156,7 @@
             Descarca fisa tehnica a flotei CargoLine (JPG)
           </a>
         </p>
+
         <section id="infrastructura">
           <h3>Infrastructura si flota noastra</h3>
           <p>
@@ -173,95 +194,109 @@
         </section>
       </section>
 
-      <section id="tarife">
+      <!-- ZONA 2: Tabelul cu tarife -->
+      <section id="tarife" class="zona-grid">
         <h2>Flota si tarife orientative</h2>
         <p>
-          Mai jos sunt prezentate tarifele standard pentru servicii de
-          <b>transport rutier</b>. Tarif vechi pentru transport express:
-          <s>1.10 EUR/km</s>, tarif actualizat: <ins>0.95 EUR/km</ins>.
+          Mai jos sunt prezentate aceste tarife transport rutier standard. Tarif
+          vechi pentru transport express: <s>1.10 EUR/km</s>, tarif actualizat:
+          <ins>0.95 EUR/km</ins>.
         </p>
 
-        <table>
-          <caption>
-            Tarife orientative si capacitati disponibile - CargoLine Logistic
-            (2026)
-          </caption>
-          <thead>
-            <tr>
-              <th>Categorie Serviciu</th>
-              <th>Tip Vehicul</th>
-              <th>Capacitate Maxima</th>
-              <th>Tarif Orientativ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td rowspan="2">Transport Rutier General</td>
-              <td>Camion Prelata 24t (FTL)</td>
-              <td>33 europaleti / 24.000 kg</td>
-              <td>1.35 EUR / km</td>
-            </tr>
-            <tr>
-              <td>Camion Grupaj (LTL)</td>
-              <td>1 - 12 europaleti / 8.000 kg</td>
-              <td>45 EUR / palet</td>
-            </tr>
-            <tr>
-              <td>Transport Specializat Frigo</td>
-              <td>Semiremorca Frigorifica</td>
-              <td>33 europaleti (-20°C / +20°C)</td>
-              <td>1.60 EUR / km</td>
-            </tr>
-            <tr>
-              <td>Transport Specializat ADR</td>
-              <td>Camion Autorizat ADR</td>
-              <td>22.000 kg marfa periculoasa</td>
-              <td>1.75 EUR / km</td>
-            </tr>
-            <tr>
-              <td>Transport Express</td>
-              <td>Duba 3.5t Prelata / Box</td>
-              <td>5 europaleti / 1.200 kg</td>
-              <td>0.95 EUR / km</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="3">
-                Tarifele nu includ TVA si taxele de drum (rovinieta, autostrazi
-                externe).
-              </td>
-              <td>Dispecerat 24/7</td>
-            </tr>
-          </tfoot>
-        </table>
+        <!-- Wrapper exterior pentru scrollbar orizontal pe mobil/tableta -->
+        <div class="container-tabel">
+          <!-- Wrapper interior pentru colturi rotunjite -->
+          <div class="tabel-rotunjit">
+            <table>
+              <caption>
+                Tarife orientative si capacitati disponibile - CargoLine
+                Logistic (2026)
+              </caption>
+              <!-- colgroup permite colorarea alternata a coloanelor -->
+              <colgroup>
+                <col class="col-impar" />
+                <col class="col-par" />
+                <col class="col-impar" />
+                <col class="col-par" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Categorie Serviciu</th>
+                  <th>Tip Vehicul</th>
+                  <th>Capacitate Maxima</th>
+                  <th>Tarif Orientativ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="2">Transport Rutier General</td>
+                  <td>Camion Prelata 24t (FTL)</td>
+                  <td>33 europaleti / 24.000 kg</td>
+                  <td>1.35 EUR / km</td>
+                </tr>
+                <tr>
+                  <td>Camion Grupaj (LTL)</td>
+                  <td>1 - 12 europaleti / 8.000 kg</td>
+                  <td>45 EUR / palet</td>
+                </tr>
+                <tr>
+                  <td>Transport Specializat Frigo</td>
+                  <td>Semiremorca Frigorifica</td>
+                  <td>33 europaleti (-20°C / +20°C)</td>
+                  <td>1.60 EUR / km</td>
+                </tr>
+                <tr>
+                  <td>Transport Specializat ADR</td>
+                  <td>Camion Autorizat ADR</td>
+                  <td>22.000 kg marfa periculoasa</td>
+                  <td>1.75 EUR / km</td>
+                </tr>
+                <tr>
+                  <td>Transport Express</td>
+                  <td>Duba 3.5t Prelata / Box</td>
+                  <td>5 europaleti / 1.200 kg</td>
+                  <td>0.95 EUR / km</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">
+                    Tarifele nu includ TVA si taxele de drum (rovinieta,
+                    autostrazi externe).
+                  </td>
+                  <td>Dispecerat 24/7</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
 
-        <p><b>Gradul actual de ocupare al flotei</b></p>
-        <p>
-          Disponibilitate sloturi Grupaj LTL (grad incarcare scazut - locuri
-          libere imediate):
-          <meter value="25" min="0" max="100" low="30" high="80" optimum="50">
-            25%
-          </meter>
-          (25% ocupat)
-        </p>
-        <p>
-          Grad ocupare flota Frigorifica (cerere ridicata pe rutele externe):
-          <meter value="90" min="0" max="100" low="30" high="80" optimum="50">
-            90%
-          </meter>
-          (90% ocupat)
-        </p>
+        <section>
+          <h3>Gradul actual de ocupare al flotei</h3>
+          <p>
+            Disponibilitate sloturi Grupaj LTL (locuri libere imediate):
+            <meter value="25" min="0" max="100" low="30" high="80" optimum="50">
+              25%
+            </meter>
+            (25% ocupat)
+          </p>
+          <p>
+            Grad ocupare flota Frigorifica (cerere ridicata pe rutele externe):
+            <meter value="90" min="0" max="100" low="30" high="80" optimum="50">
+              90%
+            </meter>
+            (90% ocupat)
+          </p>
+        </section>
       </section>
-      <!-- SECTIUNEA 3: Evenimente cu <time> + Player YouTube cu <iframe> -->
-      <section id="evenimente">
-        <h2>Plecari regulate, anunturi si prezentari video</h2>
-        <p>
-          Urmariti calendarul curselor saptamanale de <b>transport marfa</b> si
-          noutatile operationale ale companiei <b>CargoLine Logistic</b>:
-        </p>
 
-        <!-- Cerinta 10: Lista de evenimente cu <time datetime="..."> si nume in <b> -->
+      <!-- ZONA 3: Calendar evenimente -->
+      <section id="evenimente" class="zona-grid">
+        <h2>Plecari regulate si calendar</h2>
+        <p>
+          Urmariti calendarul de curse regulate saptamanale de
+          <b>transport marfa</b> ale companiei <b>CargoLine Logistic</b>:
+        </p>
         <ol>
           <li>
             <time datetime="2026-12-10T08:00">10 decembrie 2026, ora 08:00</time
@@ -277,91 +312,136 @@
           <li>
             <time datetime="2026-12-18T14:00">18 decembrie 2026, ora 14:00</time
             >, <b>Sesiune consultanta transport ADR</b> - dispeceratul nostru
-            raspunde gratuit intrebarilor legate de ambalarea si etichetarea
-            marfurilor periculoase.
+            raspunde gratuit intrebarilor legate de marfurile periculoase.
           </li>
         </ol>
-
-        <!-- Cerinta 14: <div> cu minim 3 linkuri (2 noi + 1 catre videoclipul deja incarcat) care se deschid in <iframe> -->
-        <p><b>Prezentari video din activitatea de transport rutier</b></p>
-        <div>
-          <a href="https://www.youtube.com/embed/dQw4w9WgXcQ" target="ifr-video"
-            >Prezentare flota camioane</a
-          >
-          <a href="https://www.youtube.com/embed/aqz-KE-bpKQ" target="ifr-video"
-            >Cum functioneaza transportul frigorific</a
-          >
-          <a href="https://www.youtube.com/embed/ScMzIvxBSi4" target="ifr-video"
-            >Procesul de incarcare paletizata</a
-          >
-        </div>
-        <iframe
-          name="ifr-video"
-          width="560"
-          height="315"
-          src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-          title="Prezentare video CargoLine Logistic"
-          allow="
-            accelerometer;
-            autoplay;
-            clipboard-write;
-            encrypted-media;
-            gyroscope;
-            picture-in-picture;
-          "
-          allowfullscreen
-        ></iframe>
       </section>
 
-      <!-- SECTIUNEA 4: Intrebari frecvente cu <details> si <summary> -->
-      <section id="faq">
-        <h2>Intrebari frecvente (FAQ)</h2>
+      <!-- ZONA 4: Anunturi -->
+      <section id="anunturi" class="zona-grid">
+        <h2>Anunturi operationale</h2>
         <p>
-          Raspunsuri rapide la cele mai frecvente intrebari despre serviciile de
-          <b>expeditii rutiere</b> si <b>inchiriere flota</b>:
+          Program special sarbatori: dispeceratul ramane activ 24/7 pentru
+          cursele express si transporturile frigorifice urgente.
         </p>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec
+          odio. Praesent libero. Sed cursus ante dapibus diam.
+        </p>
+      </section>
 
-        <!-- Cerinta 16: Mai multe zone de <details> si <summary> -->
-        <details>
-          <summary>
-            Ce acoperire are asigurarea CMR pentru marfurile transportate?
-          </summary>
-          <p>
-            Toate camioanele din flota CargoLine Logistic detin asigurare CMR
-            valida pana la 150.000 EUR per transport, cu posibilitate de
-            extindere la cerere pentru marfuri de valoare mare.
-          </p>
-        </details>
+      <!-- ZONA 5: Lista utilizatori online -->
+      <section id="utilizatori-online" class="zona-grid">
+        <h2>Dispeceri si clienti online</h2>
+        <ul>
+          <li>Dispecer Rutier Nord (Activ)</li>
+          <li>Dispecer Extern UE (Activ)</li>
+          <li>Partener Logistic Cluj</li>
+          <li>Lorem ipsum dolor sit amet</li>
+        </ul>
+      </section>
 
-        <details>
-          <summary>
-            Care este timpul maxim de incarcare inclus in tariful standard?
-          </summary>
-          <p>
-            Pentru transportul complet (FTL) sunt incluse 2 ore gratuite pentru
-            incarcare si 2 ore pentru descarcare, iar pentru grupaj (LTL) 45 de
-            minute per rampa.
-          </p>
-        </details>
+      <!-- ZONA 6: Date despre utilizator si statistici -->
+      <section id="statistici" class="zona-grid">
+        <h2>Statistici flota</h2>
+        <p>Curse finalizate luna aceasta: <b>148</b></p>
+        <p>Rata livrare la timp: <b>99.2%</b></p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </section>
 
-        <details>
-          <summary>
-            Ce documente sunt necesare pentru o expeditie internationala?
-          </summary>
+      <!-- ZONA 7: Date despre site si server -->
+      <section id="date-server" class="zona-grid">
+        <h2>Date site si server</h2>
+        <p>Status sistem rezervari: <b>Online</b></p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </section>
+
+      <!-- ZONA 8: Continut divers (Prezentari video cu taburi + FAQ) -->
+      <section id="diverse" class="zona-grid">
+        <section id="video-prezentari">
+          <h2>Prezentari video din activitatea de transport rutier</h2>
+          <div class="container-iframe">
+            <iframe
+              name="ifr-video"
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="Prezentare video CargoLine Logistic"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+            ></iframe>
+            <!-- Taburile lipite sub iframe -->
+            <div class="taburi-iframe">
+              <a
+                href="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                target="ifr-video"
+                >Prezentare flota camioane</a
+              >
+              <a
+                href="https://www.youtube.com/embed/aqz-KE-bpKQ"
+                target="ifr-video"
+                >Transport frigorific</a
+              >
+              <a
+                href="https://www.youtube.com/embed/ScMzIvxBSi4"
+                target="ifr-video"
+                >Incarcare paletizata</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2>Intrebari frecvente (FAQ)</h2>
           <p>
-            Expeditorul trebuie sa pregateasca factura comerciala (invoice),
-            lista de coletaj (packing list) si avizul de insotire a marfii, iar
-            soferul nostru completeaza scrisoarea de transport CMR.
+            Raspunsuri rapide la cele mai frecvente intrebari despre serviciile
+            de <b>expeditii rutiere</b> si <b>inchiriere flota</b>:
           </p>
-        </details>
+
+          <details>
+            <summary>
+              Ce acoperire are asigurarea CMR pentru marfurile transportate?
+            </summary>
+            <p>
+              Toate camioanele din flota CargoLine Logistic detin asigurare CMR
+              valida pana la 150.000 EUR per transport, cu posibilitate de
+              extindere la cerere pentru marfuri de valoare mare.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              Care este timpul maxim de incarcare inclus in tariful standard?
+            </summary>
+            <p>
+              Pentru transportul complet (FTL) sunt incluse 2 ore gratuite
+              pentru incarcare si 2 ore pentru descarcare, iar pentru grupaj
+              (LTL) 45 de minute per rampa.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              Ce documente sunt necesare pentru o expeditie internationala?
+            </summary>
+            <p>
+              Expeditorul trebuie sa pregateasca factura comerciala (invoice),
+              lista de coletaj (packing list) si avizul de insotire a marfii,
+              iar soferul nostru completeaza scrisoarea de transport CMR.
+            </p>
+          </details>
+        </section>
       </section>
     </main>
 
     <footer>
-      <!-- Cerinta 13.3: Link in footer catre inceputul paginii -->
       <p><a href="#">Inapoi la inceputul paginii</a></p>
 
-      <!-- Cerinta 18: Tagul <address> cu telefon, adresa Google Maps (FMI), email si WhatsApp -->
       <address>
         Telefon dispecerat: <a href="tel:+40722000111">+40 722 000 111</a><br />
         Sediu operational:<br />
@@ -384,7 +464,6 @@
         >
       </address>
 
-      <!-- Cerinta 19: Copyright cu <small>, entitate &copy; si <time datetime="YYYY-MM-DD"> -->
       <p>
         <small
           >&copy; 2026 CargoLine Logistic. Pagina creata la data de
@@ -393,5 +472,10 @@
         >
       </p>
     </footer>
+
+    <!-- Butonul Link-Top (paranteze + triunghi, fara imagini) -->
+    <a href="#" id="link-top" title="Inapoi in varful paginii CargoLine">
+      <span id="triunghi"></span>
+    </a>
   </body>
 </html>
