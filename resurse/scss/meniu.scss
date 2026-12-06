@@ -1,10 +1,8 @@
-// Variabile SASS pentru dimensiuni repetitive (cerinta SASS)
-$inaltime-meniu: 48px;
-$latime-buton: 185px;
-$durata-tranzitie: 0.35s;
+$inaltime-meniu: 46px;
+$latime-buton: 175px;
+$timp: 0.35s;
 
-// Selector placeholder pentru @extend (evitam duplicarea codului)
-%stil-link-meniu {
+%stil-buton {
   display: block;
   text-decoration: none;
   color: var(--culoare-text-principal);
@@ -14,22 +12,17 @@ $durata-tranzitie: 0.35s;
   cursor: pointer;
 }
 
-// =====================================================================
-// 1. ECRAN MARE (> 1100px): MENIU ORIZONTAL + UMBRA CARE CADE + SCALARE
-// =====================================================================
 nav {
   background-color: var(--culoare-card);
   border: 2px solid var(--culoare-border);
-  border-radius: 0.6rem;
-  margin-top: 0.8rem;
+  border-radius: 8px;
+  margin-top: 12px;
 
-  // Ascundem checkbox-ul si butonul hamburger pe ecran mare
   #ch-menu,
   #hamburger {
     display: none;
   }
 
-  // Imbricare SASS pentru lista principala
   ul.meniu {
     list-style: none;
     margin: 0;
@@ -44,23 +37,18 @@ nav {
       border-right: 1px solid var(--culoare-border);
 
       > a {
-        @extend %stil-link-meniu;
+        @extend %stil-buton;
         overflow: hidden;
-        // Cerinta 1: Umbra sta initial sus (-32px) si invizibila
-        text-shadow: 0 -32px 0 transparent;
-        transition: background-color $durata-tranzitie ease,
-                    color $durata-tranzitie ease,
-                    text-shadow $durata-tranzitie ease;
+        text-shadow: 0 -30px 0 transparent;
+        transition: all $timp ease;
 
         &:hover {
           background-color: var(--culoare-fundal);
           color: var(--culoare-highlight);
-          // La hover, umbra aluneca de sus pana se aliniaza cu textul
           text-shadow: 0 2px 3px var(--culoare-text-secundar);
         }
       }
 
-      // Submeniul derulant
       > ul {
         list-style: none;
         margin: 0;
@@ -71,33 +59,30 @@ nav {
         width: 100%;
         background-color: var(--culoare-card);
         border: 1px solid var(--culoare-border);
-        border-radius: 0 0 0.5rem 0.5rem;
-        z-index: 500;
+        border-radius: 0 0 6px 6px;
+        z-index: 20;
 
-        // Cerinta 2: Scalat la 0 pe verticala din partea de sus
         transform: scaleY(0);
         transform-origin: top;
-        transition: transform $durata-tranzitie ease;
+        transition: transform $timp ease;
 
         li a {
-          @extend %stil-link-meniu;
+          @extend %stil-buton;
           position: relative;
           font-size: 0.9rem;
-          line-height: 40px;
-          transition: background-color $durata-tranzitie ease,
-                      color $durata-tranzitie ease;
+          line-height: 38px;
+          transition: all $timp ease;
 
-          // Cerinta 3: Linie de subliniere care porneste cu latime 0
           &::after {
             content: "";
             position: absolute;
-            bottom: 5px;
+            bottom: 4px;
             left: 12%;
             width: 76%;
             height: 2px;
             background-color: var(--culoare-highlight);
             transform: scaleX(0);
-            transition: transform $durata-tranzitie ease;
+            transition: transform $timp ease;
           }
 
           &:hover {
@@ -111,7 +96,6 @@ nav {
         }
       }
 
-      // Deschiderea submeniului la hover pe elementul parinte
       &:hover > ul {
         transform: scaleY(1);
       }
@@ -119,20 +103,17 @@ nav {
   }
 }
 
-// =====================================================================
-// 2. ECRAN MEDIU (701px - 1100px): TEXT MIC + DOAR ICON-URI PE BARA
-// =====================================================================
+/* ecran mediu */
 @media screen and (max-width: 1100px) {
   nav ul.meniu > li {
     width: 85px;
 
-    // Ascundem textul optiunilor principale, raman doar icon-urile Font Awesome
     > a .text-optiune {
       display: none;
     }
 
     > ul {
-      width: 190px;
+      width: 185px;
 
       li a {
         font-size: 0.8rem;
@@ -141,9 +122,7 @@ nav {
   }
 }
 
-// =====================================================================
-// 3. ECRAN MIC (<= 700px): HAMBURGER MENU + ANIMATIE LITERE
-// =====================================================================
+/* ecran mic */
 @keyframes animatieLitere {
   0% {
     letter-spacing: -6px;
@@ -157,10 +136,9 @@ nav {
 
 @media screen and (max-width: 700px) {
   nav {
-    // Afisam butonul hamburger (cele 3 linii generate cu @for)
     #hamburger {
       display: block;
-      width: 48px;
+      width: 46px;
       padding: 10px;
       cursor: pointer;
 
@@ -184,7 +162,6 @@ nav {
         border-right: none;
         border-top: 1px solid var(--culoare-border);
 
-        // Dezactivam caderea umbrei pe mobil (ramane doar schimbarea de fundal)
         > a {
           text-shadow: none;
 
@@ -194,7 +171,6 @@ nav {
           }
         }
 
-        // Pentru prima optiune (Acasa), pastram doar icon-ul casuta
         &:first-child > a .text-optiune {
           display: none;
         }
@@ -204,7 +180,6 @@ nav {
           font-size: 1.2rem;
         }
 
-        // Submeniurile se deschid in interiorul listei pe mobil
         > ul {
           position: static;
           width: 100%;
@@ -220,7 +195,6 @@ nav {
       }
     }
 
-    // Cand checkbox-ul este bifat, afisam meniul cu animatia literelor
     #ch-menu:checked ~ ul.meniu {
       display: flex;
       animation: animatieLitere 0.45s ease-out forwards;

@@ -15,21 +15,21 @@
     <title>
       CargoLine Logistic - Transport Rutier de Marfa &amp; Expeditii
     </title>
-    <!-- Font extern Google Fonts (Montserrat) -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Iconuri Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <!-- Fisierul principal de stil -->
+
     <link rel="stylesheet" href="./resurse/css/general.css" />
     <link rel="stylesheet" href="./resurse/css/meniu.css" />
+
     <link
       rel="icon"
       type="image/png"
@@ -49,7 +49,7 @@
   <body>
     <header>
       <hgroup>
-        <h1><i class="fa-solid fa-truck-fast"></i> CargoLine Logistic</h1>
+        <h1><span class="fa-solid fa-truck-fast"></span> CargoLine Logistic</h1>
         <p>
           Transport rutier de marfa, grupaj paletizat si expeditii
           internationale
@@ -76,20 +76,42 @@
             </ul>
           </li>
           <li>
-            <span class="fa-truck"></span>
-            <span href="index.html">Servicii si Flota</span>
+            <a href="produse.html">
+              <span class="fa-solid fa-truck"></span>
+              <span class="text-optiune">Servicii si Flota</span>
+            </a>
+            <ul>
+              <li><a href="transport-intern.html">Transport Intern</a></li>
+              <li>
+                <a href="transport-international.html">Transport Extern</a>
+              </li>
+              <li><a href="transport-frigorific.html">Transport Frigo</a></li>
+            </ul>
           </li>
-          <li><a href="index.html">Despre Noi</a></li>
-          <li><a href="index.html">Cos Rezervari</a></li>
-          <li><a href="index.html">Contul Meu</a></li>
+          <li>
+            <a href="despre.html">
+              <span class="fa-solid fa-circle-info"></span>
+              <span class="text-optiune">Despre Noi</span>
+            </a>
+          </li>
+          <li>
+            <a href="cos.html">
+              <span class="fa-solid fa-cart-shopping"></span>
+              <span class="text-optiune">Cos Rezervari</span>
+            </a>
+          </li>
+          <li>
+            <a href="profil.html">
+              <span class="fa-solid fa-user"></span>
+              <span class="text-optiune">Contul Meu</span>
+            </a>
+          </li>
         </ul>
       </nav>
     </header>
 
-    <!-- Containerul GRID cu cele 8 zone -->
     <main id="grid-pagina">
-      <!-- ZONA 1: Prezentare (F-pattern) -->
-      <section id="prezentare" class="zona-grid animatie-intrare">
+      <section id="prezentare" class="zona-grid animatie-poster">
         <h2>Despre activitatea CargoLine Logistic</h2>
 
         <p>
@@ -103,7 +125,7 @@
 
         <p>
           <strong>
-            <i class="fa-solid fa-triangle-exclamation fa-beat"></i>
+            <span class="fa-solid fa-triangle-exclamation fa-beat"></span>
             Atentie: Toate rezervarile pentru transport intern si international
             beneficiaza de monitorizare GPS in timp real si asigurare CMR
             inclusa!
@@ -205,7 +227,6 @@
         </section>
       </section>
 
-      <!-- ZONA 2: Tabelul cu tarife -->
       <section id="tarife" class="zona-grid">
         <h2>Flota si tarife orientative</h2>
         <p>
@@ -214,21 +235,18 @@
           <ins>0.95 EUR/km</ins>.
         </p>
 
-        <!-- Wrapper exterior pentru scrollbar orizontal pe mobil/tableta -->
         <div class="container-tabel">
-          <!-- Wrapper interior pentru colturi rotunjite -->
           <div class="tabel-rotunjit">
             <table>
               <caption>
                 Tarife orientative si capacitati disponibile - CargoLine
                 Logistic (2026)
               </caption>
-              <!-- colgroup permite colorarea alternata a coloanelor -->
               <colgroup>
-                <col class="col-impar" />
-                <col class="col-par" />
-                <col class="col-impar" />
-                <col class="col-par" />
+                <col class="impar" />
+                <col class="par" />
+                <col class="impar" />
+                <col class="par" />
               </colgroup>
               <thead>
                 <tr>
@@ -301,7 +319,6 @@
         </section>
       </section>
 
-      <!-- ZONA 3: Calendar evenimente -->
       <section id="evenimente" class="zona-grid">
         <h2>Plecari regulate si calendar</h2>
         <p>
@@ -328,7 +345,6 @@
         </ol>
       </section>
 
-      <!-- ZONA 4: Anunturi -->
       <section id="anunturi" class="zona-grid">
         <h2>Anunturi operationale</h2>
         <p>
@@ -341,7 +357,6 @@
         </p>
       </section>
 
-      <!-- ZONA 5: Lista utilizatori online -->
       <section id="utilizatori-online" class="zona-grid">
         <h2>Dispeceri si clienti online</h2>
         <ul>
@@ -352,7 +367,6 @@
         </ul>
       </section>
 
-      <!-- ZONA 6: Date despre utilizator si statistici -->
       <section id="statistici" class="zona-grid">
         <h2>Statistici flota</h2>
         <p>Curse finalizate luna aceasta: <b>148</b></p>
@@ -360,14 +374,12 @@
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       </section>
 
-      <!-- ZONA 7: Date despre site si server -->
       <section id="date-server" class="zona-grid">
         <h2>Date site si server</h2>
         <p>Status sistem rezervari: <b>Online</b></p>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       </section>
 
-      <!-- ZONA 8: Continut divers (Prezentari video cu taburi + FAQ) -->
       <section id="diverse" class="zona-grid">
         <section id="video-prezentari">
           <h2>Prezentari video din activitatea de transport rutier</h2>
@@ -386,7 +398,6 @@
               "
               allowfullscreen
             ></iframe>
-            <!-- Taburile lipite sub iframe -->
             <div class="taburi-iframe">
               <a
                 href="https://www.youtube.com/embed/dQw4w9WgXcQ"
@@ -485,7 +496,6 @@
       <p id="banner-print">Acesta este un proiect scolar!</p>
     </footer>
 
-    <!-- Butonul Link-Top (paranteze + triunghi, fara imagini) -->
     <a href="#" id="link-top" title="Inapoi in varful paginii CargoLine">
       <span id="triunghi"></span>
     </a>
