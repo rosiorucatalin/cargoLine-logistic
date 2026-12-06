@@ -406,3 +406,148 @@ tbody td:hover {
     animation: none !important;
   }
 }
+
+/*10. ASCUNDERE ELEMENTE DE PRINT PE ECRAN NORMAL */
+#banner-print,
+#watermark {
+  display: none;
+}
+
+/* 11. STIL PENTRU PRINTARE (@media print) */
+@media print {
+  /* Cerinta 7: Margini diferite pentru paginile din stanga si dreapta */
+  @page :left {
+    margin-left: 2.5cm;
+    margin-right: 0.5cm;
+  }
+
+  @page :right {
+    margin-right: 2.5cm;
+    margin-left: 0.5cm;
+  }
+
+  body {
+    background-color: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  header,
+  footer,
+  .zona-grid {
+    background-color: white !important;
+    color: black !important;
+    border: none !important;
+    padding: 0.5rem 0 !important;
+  }
+
+  /* Cerinta 1: Bannerul din footer mutat in susul primei pagini */
+  #banner-print {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    text-align: center;
+    border: 2px dotted black;
+    padding: 0.4rem;
+    font-weight: 700;
+    color: black;
+    background-color: white;
+  }
+
+  /* Cerinta 2: Ascundem imaginile, video/iframe, alte media, descrierile si link-top */
+  img,
+  picture,
+  figure,
+  figcaption,
+  video,
+  audio,
+  iframe,
+  .container-iframe,
+  .taburi-iframe,
+  meter,
+  #link-top {
+    display: none !important;
+  }
+
+  /* Cerinta 3: Gridul paginii afisat ca block ca sa nu se taie celulele */
+  #grid-pagina {
+    display: block !important;
+  }
+
+  .zona-grid {
+    margin-bottom: 1rem;
+  }
+
+  /* Cerinta 4: Toate linkurile afisate ca text normal (fara culoare/subliniere) */
+  a {
+    color: black !important;
+    text-decoration: none !important;
+  }
+
+  /* Cerinta 5: Ascundem meniul si subtitlul; centram H1 pe prima pagina + page break */
+  nav,
+  header hgroup p {
+    display: none !important;
+  }
+
+  header {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  header h1 {
+    font-size: 2.5rem !important;
+    text-decoration: underline;
+    text-align: center;
+    color: black !important;
+  }
+
+  /* Page break inaintea footerului */
+  footer {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* Cerinta 6: Watermark pe fiecare pagina cu numele tau */
+  #watermark {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: fixed;
+    bottom: 0.8cm;
+    right: 0.8cm;
+    width: 100px;
+    height: 2cm;
+    border: 3px double black;
+    opacity: 0.65;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: black;
+    background-color: white;
+    z-index: 9999;
+  }
+
+  /* Pastram tabelul lizibil si complet la printare (fara taiere din overflow) */
+  .container-tabel,
+  .tabel-rotunjit {
+    overflow: visible !important;
+    border: 1px solid black !important;
+  }
+
+  th,
+  td,
+  thead th,
+  tfoot td {
+    background-color: white !important;
+    color: black !important;
+    border: 1px solid black !important;
+  }
+}

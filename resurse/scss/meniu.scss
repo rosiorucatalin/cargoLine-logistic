@@ -1,0 +1,229 @@
+// Variabile SASS pentru dimensiuni repetitive (cerinta SASS)
+$inaltime-meniu: 48px;
+$latime-buton: 185px;
+$durata-tranzitie: 0.35s;
+
+// Selector placeholder pentru @extend (evitam duplicarea codului)
+%stil-link-meniu {
+  display: block;
+  text-decoration: none;
+  color: var(--culoare-text-principal);
+  font-weight: 600;
+  line-height: $inaltime-meniu;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+// =====================================================================
+// 1. ECRAN MARE (> 1100px): MENIU ORIZONTAL + UMBRA CARE CADE + SCALARE
+// =====================================================================
+nav {
+  background-color: var(--culoare-card);
+  border: 2px solid var(--culoare-border);
+  border-radius: 0.6rem;
+  margin-top: 0.8rem;
+
+  // Ascundem checkbox-ul si butonul hamburger pe ecran mare
+  #ch-menu,
+  #hamburger {
+    display: none;
+  }
+
+  // Imbricare SASS pentru lista principala
+  ul.meniu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+
+    > li {
+      position: relative;
+      width: $latime-buton;
+      text-align: center;
+      border-right: 1px solid var(--culoare-border);
+
+      > a {
+        @extend %stil-link-meniu;
+        overflow: hidden;
+        // Cerinta 1: Umbra sta initial sus (-32px) si invizibila
+        text-shadow: 0 -32px 0 transparent;
+        transition: background-color $durata-tranzitie ease,
+                    color $durata-tranzitie ease,
+                    text-shadow $durata-tranzitie ease;
+
+        &:hover {
+          background-color: var(--culoare-fundal);
+          color: var(--culoare-highlight);
+          // La hover, umbra aluneca de sus pana se aliniaza cu textul
+          text-shadow: 0 2px 3px var(--culoare-text-secundar);
+        }
+      }
+
+      // Submeniul derulant
+      > ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--culoare-card);
+        border: 1px solid var(--culoare-border);
+        border-radius: 0 0 0.5rem 0.5rem;
+        z-index: 500;
+
+        // Cerinta 2: Scalat la 0 pe verticala din partea de sus
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform $durata-tranzitie ease;
+
+        li a {
+          @extend %stil-link-meniu;
+          position: relative;
+          font-size: 0.9rem;
+          line-height: 40px;
+          transition: background-color $durata-tranzitie ease,
+                      color $durata-tranzitie ease;
+
+          // Cerinta 3: Linie de subliniere care porneste cu latime 0
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            left: 12%;
+            width: 76%;
+            height: 2px;
+            background-color: var(--culoare-highlight);
+            transform: scaleX(0);
+            transition: transform $durata-tranzitie ease;
+          }
+
+          &:hover {
+            background-color: var(--culoare-fundal);
+            color: var(--culoare-highlight);
+
+            &::after {
+              transform: scaleX(1);
+            }
+          }
+        }
+      }
+
+      // Deschiderea submeniului la hover pe elementul parinte
+      &:hover > ul {
+        transform: scaleY(1);
+      }
+    }
+  }
+}
+
+// =====================================================================
+// 2. ECRAN MEDIU (701px - 1100px): TEXT MIC + DOAR ICON-URI PE BARA
+// =====================================================================
+@media screen and (max-width: 1100px) {
+  nav ul.meniu > li {
+    width: 85px;
+
+    // Ascundem textul optiunilor principale, raman doar icon-urile Font Awesome
+    > a .text-optiune {
+      display: none;
+    }
+
+    > ul {
+      width: 190px;
+
+      li a {
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+// =====================================================================
+// 3. ECRAN MIC (<= 700px): HAMBURGER MENU + ANIMATIE LITERE
+// =====================================================================
+@keyframes animatieLitere {
+  0% {
+    letter-spacing: -6px;
+    opacity: 0;
+  }
+  100% {
+    letter-spacing: 1px;
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  nav {
+    // Afisam butonul hamburger (cele 3 linii generate cu @for)
+    #hamburger {
+      display: block;
+      width: 48px;
+      padding: 10px;
+      cursor: pointer;
+
+      @for $i from 1 through 3 {
+        .linie:nth-child(#{$i}) {
+          display: block;
+          height: 4px;
+          margin: 5px 0;
+          background-color: var(--culoare-highlight);
+          border-radius: 2px;
+        }
+      }
+    }
+
+    ul.meniu {
+      display: none;
+      flex-direction: column;
+
+      > li {
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--culoare-border);
+
+        // Dezactivam caderea umbrei pe mobil (ramane doar schimbarea de fundal)
+        > a {
+          text-shadow: none;
+
+          &:hover {
+            text-shadow: none;
+            background-color: var(--culoare-fundal);
+          }
+        }
+
+        // Pentru prima optiune (Acasa), pastram doar icon-ul casuta
+        &:first-child > a .text-optiune {
+          display: none;
+        }
+
+        &:first-child > a .fa-house {
+          display: inline-block;
+          font-size: 1.2rem;
+        }
+
+        // Submeniurile se deschid in interiorul listei pe mobil
+        > ul {
+          position: static;
+          width: 100%;
+          border: none;
+          border-top: 1px dashed var(--culoare-border);
+          transform: scaleY(1);
+          display: none;
+        }
+
+        &:hover > ul {
+          display: block;
+        }
+      }
+    }
+
+    // Cand checkbox-ul este bifat, afisam meniul cu animatia literelor
+    #ch-menu:checked ~ ul.meniu {
+      display: flex;
+      animation: animatieLitere 0.45s ease-out forwards;
+    }
+  }
+}

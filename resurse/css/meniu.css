@@ -1,0 +1,180 @@
+nav ul.meniu > li > ul li a, nav ul.meniu > li > a {
+  display: block;
+  text-decoration: none;
+  color: var(--culoare-text-principal);
+  font-weight: 600;
+  line-height: 48px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+nav {
+  background-color: var(--culoare-card);
+  border: 2px solid var(--culoare-border);
+  border-radius: 0.6rem;
+  margin-top: 0.8rem;
+}
+nav #ch-menu,
+nav #hamburger {
+  display: none;
+}
+nav ul.meniu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+nav ul.meniu > li {
+  position: relative;
+  width: 185px;
+  text-align: center;
+  border-right: 1px solid var(--culoare-border);
+}
+nav ul.meniu > li > a {
+  overflow: hidden;
+  text-shadow: 0 -32px 0 transparent;
+  transition: background-color 0.35s ease, color 0.35s ease, text-shadow 0.35s ease;
+}
+nav ul.meniu > li > a:hover {
+  background-color: var(--culoare-fundal);
+  color: var(--culoare-highlight);
+  text-shadow: 0 2px 3px var(--culoare-text-secundar);
+}
+nav ul.meniu > li > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--culoare-card);
+  border: 1px solid var(--culoare-border);
+  border-radius: 0 0 0.5rem 0.5rem;
+  z-index: 500;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s ease;
+}
+nav ul.meniu > li > ul li a {
+  position: relative;
+  font-size: 0.9rem;
+  line-height: 40px;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+nav ul.meniu > li > ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background-color: var(--culoare-highlight);
+  transform: scaleX(0);
+  transition: transform 0.35s ease;
+}
+nav ul.meniu > li > ul li a:hover {
+  background-color: var(--culoare-fundal);
+  color: var(--culoare-highlight);
+}
+nav ul.meniu > li > ul li a:hover::after {
+  transform: scaleX(1);
+}
+nav ul.meniu > li:hover > ul {
+  transform: scaleY(1);
+}
+
+@media screen and (max-width: 1100px) {
+  nav ul.meniu > li {
+    width: 85px;
+  }
+  nav ul.meniu > li > a .text-optiune {
+    display: none;
+  }
+  nav ul.meniu > li > ul {
+    width: 190px;
+  }
+  nav ul.meniu > li > ul li a {
+    font-size: 0.8rem;
+  }
+}
+@keyframes animatieLitere {
+  0% {
+    letter-spacing: -6px;
+    opacity: 0;
+  }
+  100% {
+    letter-spacing: 1px;
+    opacity: 1;
+  }
+}
+@media screen and (max-width: 700px) {
+  nav #hamburger {
+    display: block;
+    width: 48px;
+    padding: 10px;
+    cursor: pointer;
+  }
+  nav #hamburger .linie:nth-child(1) {
+    display: block;
+    height: 4px;
+    margin: 5px 0;
+    background-color: var(--culoare-highlight);
+    border-radius: 2px;
+  }
+  nav #hamburger .linie:nth-child(2) {
+    display: block;
+    height: 4px;
+    margin: 5px 0;
+    background-color: var(--culoare-highlight);
+    border-radius: 2px;
+  }
+  nav #hamburger .linie:nth-child(3) {
+    display: block;
+    height: 4px;
+    margin: 5px 0;
+    background-color: var(--culoare-highlight);
+    border-radius: 2px;
+  }
+  nav ul.meniu {
+    display: none;
+    flex-direction: column;
+  }
+  nav ul.meniu > li {
+    width: 100%;
+    border-right: none;
+    border-top: 1px solid var(--culoare-border);
+  }
+  nav ul.meniu > li > a {
+    text-shadow: none;
+  }
+  nav ul.meniu > li > a:hover {
+    text-shadow: none;
+    background-color: var(--culoare-fundal);
+  }
+  nav ul.meniu > li:first-child > a .text-optiune {
+    display: none;
+  }
+  nav ul.meniu > li:first-child > a .fa-house {
+    display: inline-block;
+    font-size: 1.2rem;
+  }
+  nav ul.meniu > li > ul {
+    position: static;
+    width: 100%;
+    border: none;
+    border-top: 1px dashed var(--culoare-border);
+    transform: scaleY(1);
+    display: none;
+  }
+  nav ul.meniu > li:hover > ul {
+    display: block;
+  }
+  nav #ch-menu:checked ~ ul.meniu {
+    display: flex;
+    animation: animatieLitere 0.45s ease-out forwards;
+  }
+}
+
+/*# sourceMappingURL=meniu.css.map */
