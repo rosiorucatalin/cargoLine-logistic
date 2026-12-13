@@ -1,0 +1,79 @@
+{
+    "cale_galerie": "/resurse/imagini/galerie",
+    "imagini": [
+        {
+            "cale_fisier": "flota-1.jpg",
+            "titlu": "Transport rutier pe timp de iarna",
+            "text_descriere": "Ansamblu cap-tractor CargoLine pe ruta Romania - Austria in sezonul rece",
+            "anotimp": "iarna",
+            "alt": "Camion CargoLine pe autostrada inzapezita",
+            "atribuire": "Foto de Ion Popescu / Wikimedia Commons (CC-BY 4.0)"
+        },
+        {
+            "cale_fisier": "flota-2.jpg",
+            "titlu": "Flota frigorifica 24t",
+            "text_descriere": "Semiremorca frigorifica cu temperatura controlata pentru marfuri perisabile",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-3.jpg",
+            "titlu": "Terminal logistic Bucuresti",
+            "text_descriere": "Pregatirea paletilor in depozitul central CargoLine",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-4.jpg",
+            "titlu": "Convoi express 3.5t",
+            "text_descriere": "Autoutilitare rapide pentru livrari urgente in 24-48h",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-5.jpg",
+            "titlu": "Transport international Germania",
+            "text_descriere": "Cursa regulata saptamanala Bucuresti - Munchen - Frankfurt",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-6.jpg",
+            "titlu": "Incarcare marfa paletizata",
+            "text_descriere": "Manipulare mecanizata si ancorare certificata a incarcaturii",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-7.jpg",
+            "titlu": "Transport marfuri ADR",
+            "text_descriere": "Vehicule echipate conform normelor europene pentru marfuri periculoase",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-8.jpg",
+            "titlu": "Dispecerat rutier 24/7",
+            "text_descriere": "Monitorizare GPS permanenta pe toate coridoarele europene",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-9.jpg",
+            "titlu": "Grupaj marfa LTL",
+            "text_descriere": "Consolidare eficienta a loturilor mici pentru optimizarea costurilor",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-10.jpg",
+            "titlu": "Parteneriat portuar Constanta",
+            "text_descriere": "Preluare containere maritime si distributie rutiera nationala",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-11.jpg",
+            "titlu": "Verificare tehnica de iarna",
+            "text_descriere": "Inspectia completa a sistemelor de franare si anvelopelor de sezon",
+            "anotimp": "iarna"
+        },
+        {
+            "cale_fisier": "flota-vara.jpg",
+            "titlu": "Coridorul sudic de vara",
+            "text_descriere": "Transporturi regulate pe ruta Romania - Grecia - Italia",
+            "anotimp": "vara"
+        }
+    ]
+}

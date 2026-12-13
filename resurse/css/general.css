@@ -585,3 +585,99 @@ footer a:active {
   border: 2px solid var(--culoare-highlight);
   border-radius: 4px;
 }
+
+hr {
+  border: none;
+  height: 20px;
+  margin: 20px 0;
+  background-image:
+    radial-gradient(
+      circle,
+      var(--culoare-highlight) 0%,
+      var(--culoare-highlight) 45%,
+      transparent 55%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      var(--culoare-border) 20%,
+      var(--culoare-highlight) 50%,
+      var(--culoare-border) 80%,
+      transparent 100%
+    );
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    16px 16px,
+    100% 3px;
+}
+
+.imagine-duotone {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 360px;
+  margin: 15px 0;
+  border: 3px solid var(--culoare-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-image: url("/resurse/imagini/flota-mare.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) contrast(1.15);
+}
+
+.imagine-duotone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--culoare-highlight);
+  mix-blend-mode: multiply;
+  transition: background-color 0.6s ease;
+}
+
+.imagine-duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--culoare-card);
+  mix-blend-mode: lighten;
+  transition: background-color 0.6s ease;
+}
+
+.imagine-duotone:hover::before {
+  background-color: var(--culoare-text-secundar);
+}
+
+.imagine-duotone:hover::after {
+  background-color: var(--culoare-border);
+}
+
+.container-reflexie {
+  display: inline-block;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.text-original,
+.text-reflectat {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--culoare-highlight);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.text-reflectat {
+  transform-origin: top;
+  transform: scaleY(-0.85) skewX(-15deg);
+  opacity: 0.35;
+  filter: blur(2px);
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}
+
+.container-reflexie:hover .text-reflectat {
+  transform: scaleY(-1.5) skewX(-15deg);
+  opacity: 0.55;
+  filter: blur(3px);
+}

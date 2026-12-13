@@ -1,0 +1,17 @@
+<section id="sectiune-galerie-animata">
+  <h2>Flota CargoLine in Actiune (Galerie Animata)</h2>
+  <div id="galerie-animata">
+    <% if (locals.imaginiAnimata) { %>
+      <% for (let imag of locals.imaginiAnimata) { %>
+        <figure>
+          <img
+            src="<%= imag.cale_completa %>"
+            alt="<%= imag.alt || imag.titlu %>"
+            title="<%= imag.text_descriere %>"
+          />
+          <figcaption><%= imag.titlu %></figcaption>
+        </figure>
+      <% } %>
+    <% } %>
+  </div>
+</section>

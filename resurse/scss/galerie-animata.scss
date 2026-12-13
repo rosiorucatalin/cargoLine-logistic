@@ -1,0 +1,103 @@
+@use "variabile_galerie" as var;
+
+$timp-per-imagine: 3s;
+$durata-totala: var.$nr-imagini * $timp-per-imagine;
+$procent-slot: calc(100% / var.$nr-imagini);
+
+#sectiune-galerie-animata {
+  width: 90%;
+  margin: 25px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+#galerie-animata {
+  position: relative;
+  width: 450px;
+  height: 300px;
+  margin: 20px auto;
+  overflow: hidden;
+  border: 15px solid transparent;
+  border-image: url("/resurse/imagini/border-galerie.png") 30 round;
+
+  figure {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    animation-name: animatie-galerie-clip;
+    animation-duration: $durata-totala;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px;
+      background-color: rgba(18, 12, 6, 0.8);
+      color: var(--culoare-highlight);
+      font-weight: 600;
+    }
+  }
+
+  &:hover figure {
+    animation-play-state: paused;
+  }
+
+  @for $i from 1 through var.$nr-imagini {
+    figure:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * $timp-per-imagine};
+      z-index: #{var.$nr-imagini - $i + 1};
+    }
+  }
+}
+
+@keyframes animatie-galerie-clip {
+  0% {
+    opacity: 1;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 50%, 0% 50%,
+      0% 50%, 100% 50%, 100% 100%, 0% 100%
+    );
+  }
+
+  #{calc($procent-slot * 0.7)} {
+    opacity: 1;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 50%, 0% 50%,
+      0% 50%, 100% 50%, 100% 100%, 0% 100%
+    );
+  }
+
+  #{$procent-slot} {
+    opacity: 1;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 0%, 0% 0%,
+      0% 100%, 100% 100%, 100% 100%, 0% 100%
+    );
+  }
+
+  #{calc($procent-slot + 0.01%)},
+  100% {
+    opacity: 0;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 0%, 0% 0%,
+      0% 100%, 100% 100%, 100% 100%, 0% 100%
+    );
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  #sectiune-galerie-animata {
+    display: none;
+  }
+}
