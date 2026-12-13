@@ -1,114 +1,13 @@
 <!doctype html>
 <html lang="ro">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Rosioru Catalin" />
-    <meta
-      name="keywords"
-      content="CargoLine Logistic, transport marfa, firma logistica, expeditii rutiere, transport intern si international, inchiriere flota, transport marfa Romania Europa, tarife transport rutier, flota camioane, curse regulate saptamanale, dispecerat transport"
-    />
-    <meta
-      name="description"
-      content="CargoLine Logistic ofera servicii profesionale de transport marfa intern si international, grupaj paletizat, transport frigorific si inchiriere flota cu dispecerat 24/7."
-    />
     <title>
       CargoLine Logistic - Transport Rutier de Marfa &amp; Expeditii
     </title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-
-    <link rel="stylesheet" href="./resurse/css/general.css" />
-    <link rel="stylesheet" href="./resurse/css/meniu.css" />
-
-    <link
-      rel="icon"
-      type="image/png"
-      href="./resurse/ico/favicon-96x96.png"
-      sizes="96x96"
-    />
-    <link rel="icon" type="image/svg+xml" href="./resurse/ico/favicon.svg" />
-    <link rel="shortcut icon" href="./resurse/ico/favicon.ico" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="./resurse/ico/apple-touch-icon.png"
-    />
-    <meta name="msapplication-TileColor" content="#1b365d" />
-    <link rel="manifest" href="./resurse/ico/site.webmanifest" />
+    <%- include("../fragmente/head.ejs") %>
   </head>
   <body>
-    <header>
-      <hgroup>
-        <h1><span class="fa-solid fa-truck-fast"></span> CargoLine Logistic</h1>
-        <p>
-          Transport rutier de marfa, grupaj paletizat si expeditii
-          internationale
-        </p>
-      </hgroup>
-      <nav>
-        <label id="hamburger" for="ch-menu">
-          <span class="linie"></span>
-          <span class="linie"></span>
-          <span class="linie"></span>
-        </label>
-        <input type="checkbox" id="ch-menu" />
-        <ul class="meniu">
-          <li>
-            <a href="index.html">
-              <span class="fa-solid fa-house"></span>
-              <span class="text-optiune">Acasa</span>
-            </a>
-            <ul>
-              <li><a href="#prezentare">Despre activitatea noastra</a></li>
-              <li><a href="#tarife">Flota si tarife orientative</a></li>
-              <li><a href="#evenimente">Plecari regionale si anunturi</a></li>
-              <li><a href="#faq">Intrebari frecvente</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="produse.html">
-              <span class="fa-solid fa-truck"></span>
-              <span class="text-optiune">Servicii si Flota</span>
-            </a>
-            <ul>
-              <li><a href="transport-intern.html">Transport Intern</a></li>
-              <li>
-                <a href="transport-international.html">Transport Extern</a>
-              </li>
-              <li><a href="transport-frigorific.html">Transport Frigo</a></li>
-            </ul>
-          </li>
-          <li>
-            <a href="despre.html">
-              <span class="fa-solid fa-circle-info"></span>
-              <span class="text-optiune">Despre Noi</span>
-            </a>
-          </li>
-          <li>
-            <a href="cos.html">
-              <span class="fa-solid fa-cart-shopping"></span>
-              <span class="text-optiune">Cos Rezervari</span>
-            </a>
-          </li>
-          <li>
-            <a href="profil.html">
-              <span class="fa-solid fa-user"></span>
-              <span class="text-optiune">Contul Meu</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </header>
+    <%- include("../fragmente/header.ejs") %>
 
     <main id="grid-pagina">
       <section id="prezentare" class="zona-grid animatie-poster">
@@ -183,7 +82,7 @@
         </p>
         <p>
           <a
-            href="./resurse/imagini/flota-mare.jpg"
+            href="/resurse/imagini/flota-mare.jpg"
             download="brosura-flota-cargoline-2026.jpg"
           >
             Descarca fisa tehnica a flotei CargoLine (JPG)
@@ -202,18 +101,18 @@
             >.
           </p>
           <figure>
-            <a href="./resurse/imagini/flota-mare.jpg">
+            <a href="/resurse/imagini/flota-mare.jpg">
               <picture>
                 <source
-                  srcset="./resurse/imagini/flota-mic.jpg"
+                  srcset="/resurse/imagini/flota-mic.jpg"
                   media="(max-width: 600px)"
                 />
                 <source
-                  srcset="./resurse/imagini/flota-mediu.jpg"
+                  srcset="/resurse/imagini/flota-mediu.jpg"
                   media="(max-width: 1024px)"
                 />
                 <img
-                  src="./resurse/imagini/flota-mare.jpg"
+                  src="/resurse/imagini/flota-mare.jpg"
                   alt="Camion CargoLine Logistic pregatit pentru transport marfa"
                   title="Flota CargoLine Logistic - click pentru imaginea la rezolutie maxima"
                 />
@@ -378,6 +277,7 @@
         <h2>Date site si server</h2>
         <p>Status sistem rezervari: <b>Online</b></p>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p>IP-ul tau: <b><%= locals.ip %></b></p>
       </section>
 
       <div id="diverse" class="zona-grid">
@@ -398,6 +298,7 @@
               "
               allowfullscreen
             ></iframe>
+
             <div class="taburi-iframe">
               <a
                 href="https://www.youtube.com/embed/dQw4w9WgXcQ"
@@ -415,6 +316,35 @@
                 >Incarcare paletizata</a
               >
             </div>
+            <video
+              id="video-cargoline"
+              controls
+              preload="auto"
+              poster="/resurse/imagini/flota-mare.jpg"
+            >
+              <source
+                src="/resurse/video/prezentare-flota.mp4"
+                type="video/mp4"
+              />
+              <source
+                src="/resurse/video/prezentare-flota.webm"
+                type="video/webm"
+              />
+              <track
+                default
+                src="/resurse/video/subtitrari-ro.vtt"
+                kind="captions"
+                srclang="ro"
+                label="Romana"
+              />
+              <track
+                src="/resurse/video/subtitrari-en.vtt"
+                kind="captions"
+                srclang="en"
+                label="Engleza"
+              />
+              Browserul tau nu suporta redarea video HTML5.
+            </video>
           </div>
         </section>
 
@@ -460,41 +390,7 @@
         </section>
       </div>
     </main>
-
-    <footer>
-      <p><a href="#">Inapoi la inceputul paginii</a></p>
-
-      <address>
-        Telefon dispecerat: <a href="tel:+40722000111">+40 722 000 111</a><br />
-        Sediu operational:<br />
-        <a
-          href="https://maps.google.com/?q=Facultatea+de+Matematica+si+Informatica+Bucuresti"
-          target="_blank"
-          rel="noopener"
-        >
-          Strada Academiei nr. 14<br />
-          Sector 1, Bucuresti<br />
-          Romania </a
-        ><br />
-        E-mail comenzi:
-        <a href="mailto:dispecerat@cargoline-logistic.ro"
-          >dispecerat@cargoline-logistic.ro</a
-        ><br />
-        Chat rapid:
-        <a href="https://wa.me/40722000111" target="_blank" rel="noopener"
-          >Contacteaza-ne pe WhatsApp</a
-        >
-      </address>
-
-      <p>
-        <small
-          >&copy; 2026 CargoLine Logistic. Pagina creata la data de
-          <time datetime="2026-12-03">3 decembrie 2026</time>. Toate drepturile
-          rezervate.</small
-        >
-      </p>
-      <p id="banner-print">Acesta este un proiect scolar!</p>
-    </footer>
+    <%- include("../fragmente/footer.ejs") %>
 
     <a href="#" id="link-top" title="Inapoi in varful paginii CargoLine">
       <span id="triunghi"></span>

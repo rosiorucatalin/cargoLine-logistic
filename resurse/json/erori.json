@@ -1,0 +1,31 @@
+{
+    "cale_baza": "/resurse/imagini/erori",
+    "eroare_default": {
+        "titlu": "Eroare neasteptata",
+        "text": "A aparut o problema la procesarea cererii tale pe serverul CargoLine.",
+        "imagine": "eroare-default.png"
+    },
+    "info_erori": [
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "400 - Cerere invalida (Bad Request)",
+            "text": "Accesul direct la fisierele interne de tip template (.ejs) nu este permis.",
+            "imagine": "eroare400.png"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "403 - Acces interzis (Forbidden)",
+            "text": "Nu ai permisiunea de a vizualiza continutul direct al acestui folder de resurse.",
+            "imagine": "eroare403.png"
+        },
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "404 - Pagina nu a fost gasita",
+            "text": "Ruta sau pagina CargoLine Logistic pe care o cauti nu exista sau a fost mutata.",
+            "imagine": "eroare404.png"
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+@use "../../node_modules/bootstrap/scss/bootstrap.scss" with (
+  $primary: #453524,
+  $secondary: #786857,
+  $body-bg: #120c06,
+  $body-color: #deb995,
+  $btn-color: #deb995,
+  $link-color: #deb995,
+  $grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 750px,
+    lg: 1150px,
+    xl: 1300px,
+    xxl: 1450px
+  ),
+  $border-radius: 0.6rem,
+  $border-radius-sm: 0.4rem,
+  $border-radius-lg: 0.8rem,
+  $h1-font-size: 1.8rem,
+  $h2-font-size: 1.35rem,
+  $h3-font-size: 1.1rem,
+  $font-family-sans-serif: ("Montserrat", sans-serif),
+  $border-width: 2px
+);
+
+

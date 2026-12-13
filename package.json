@@ -1,0 +1,26 @@
+{
+  "name": "cargoline-logistic",
+  "version": "1.0.0",
+  "description": "*Solutie digitala moderna pentru vizualizarea disponibilitatii flotei, estimarea rapida a tarifelor si rezervarea directa a sloturilor de transport.*",
+  "homepage": "https://github.com/rosiorucatalin/cargoLine-logistic#readme",
+  "bugs": {
+    "url": "https://github.com/rosiorucatalin/cargoLine-logistic/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rosiorucatalin/cargoLine-logistic.git"
+  },
+  "license": "ISC",
+  "author": "Rosioru Catalin",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "sass": "^1.109.0"
+  }
+}

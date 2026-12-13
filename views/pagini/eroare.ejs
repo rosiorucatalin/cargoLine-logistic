@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <title><%= locals.titlu %></title>
+    <%- include("../fragmente/head.ejs") %>
+  </head>
+  <body>
+    <%- include("../fragmente/header.ejs") %>
+    <main>
+      <section class="zona-grid" style="text-align: center">
+        <h2><%= locals.titlu %></h2>
+        <p><%= locals.text %></p>
+        <img
+          src="<%= locals.imagine %>"
+          alt="<%= locals.titlu %>"
+          style="max-width: 320px; margin: 15px auto"
+        />
+      </section>
+    </main>
+    <%- include("../fragmente/footer.ejs") %>
+  </body>
+</html>

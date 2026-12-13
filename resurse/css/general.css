@@ -147,14 +147,30 @@ figcaption {
     "z8 z8 z8";
 }
 
-#prezentare { grid-area: z1; }
-#tarife { grid-area: z2; }
-#evenimente { grid-area: z3; }
-#anunturi { grid-area: z4; }
-#utilizatori-online { grid-area: z5; }
-#statistici { grid-area: z6; }
-#date-server { grid-area: z7; }
-#diverse { grid-area: z8; }
+#prezentare {
+  grid-area: z1;
+}
+#tarife {
+  grid-area: z2;
+}
+#evenimente {
+  grid-area: z3;
+}
+#anunturi {
+  grid-area: z4;
+}
+#utilizatori-online {
+  grid-area: z5;
+}
+#statistici {
+  grid-area: z6;
+}
+#date-server {
+  grid-area: z7;
+}
+#diverse {
+  grid-area: z8;
+}
 
 .zona-grid {
   min-width: 0;
@@ -495,4 +511,77 @@ tbody td:hover {
     color: black !important;
     border: 1px solid black !important;
   }
+}
+
+#video-cargoline {
+  display: block;
+  width: 85%;
+  min-width: 280px;
+  max-width: 720px;
+  margin: 15px 0;
+  border: 3px solid var(--culoare-border);
+  border-radius: 8px;
+}
+
+::cue {
+  background-image: linear-gradient(
+    to right,
+    var(--culoare-fundal),
+    var(--culoare-border)
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+a {
+  color: var(--culoare-highlight);
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+a:visited {
+  color: var(--culoare-text-secundar);
+}
+
+a[href^="http"]::before {
+  content: "⮳";
+  display: inline-block;
+  font-size: 1.5em;
+  margin-right: 4px;
+  color: var(--culoare-highlight);
+  transition: color 0.3s;
+}
+
+a[href^="http"]:hover::before {
+  color: var(--culoare-text-secundar);
+}
+
+main a {
+  background-image: radial-gradient(
+    var(--culoare-border) 0%,
+    var(--culoare-border) 40%,
+    transparent 80%,
+    transparent 100%
+  );
+  background-position: center;
+  background-size: 0% 0%;
+  background-repeat: no-repeat;
+  padding: 2px 4px;
+  transition:
+    background-size 0.4s ease,
+    color 0.3s ease;
+}
+
+main a:hover {
+  background-size: 100% 100%;
+  color: var(--culoare-highlight);
+}
+
+main a:active,
+footer a:active {
+  border: 2px solid var(--culoare-highlight);
+  border-radius: 4px;
 }
