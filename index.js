@@ -5,8 +5,12 @@ const sass = require("sass");
 
 const app = express();
 const PORT = 8080;
+
 app.set("view engine", "ejs");
-app.use(express.json());
+
+console.log("Folder index.js", __dirname);
+console.log("Folder curent (de lucru)", process.cwd());
+console.log("Cale fisier", __filename);
 
 obGlobal = {
   obErori: null,
@@ -16,7 +20,7 @@ obGlobal = {
   folderBackup: path.join(__dirname, "backup"),
 };
 
-const vect_foldere = ["temp", "logs", "backup", "fisiere_uploadate"];
+vect_foldere = ["temp", "backup", "logs", "fisiere_uploadate"];
 for (let folder of vect_foldere) {
   let caleFolder = path.join(__dirname, folder);
   if (!fs.existsSync(caleFolder)) {
@@ -25,95 +29,13 @@ for (let folder of vect_foldere) {
 }
 
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
+app.use(
+  "/dist",
+  express.static(path.join(__dirname, "node_modules/bootstrap/dist")),
+);
 
-function initErori() {
-  let continut = fs
-    .readFileSync(path.join(__dirname, "resurse/json/erori.json"))
-    .toString("utf-8");
-  obGlobal.obErori = JSON.parse(continut);
-  let err_defaut = obGlobal.obErori.eroare_default;
-  err_defaut.imagine = path.join(
-    obGlobal.obErori.cale_baza,
-    err_defaut.imagine,
-  );
-  for (let eroare of obGlobal.obErori.info_erori) {
-    eroare.imagine = path.join(obGlobal.obErori.cale_baza, eroare.imagine);
-  }
-}
-initErori();
-
-function afisareEroare(res, identificator, titlu, text, imagine) {
-  let eroare = obGlobal.obErori.info_erori.find(
-    (elem) => elem.identificator == identificator,
-  );
-  if (!eroare) {
-    eroare = obGlobal.obErori.eroare_default;
-  }
-  if (eroare.status) {
-    res.status(identificator);
-  }
-  res.render("pagini/eroare", {
-    titlu: titlu || eroare.titlu,
-    text: text || eroare.text,
-    imagine: imagine || eroare.imagine,
-  });
-}
-
-function compileazaScss(caleScss, caleCss) {
-  if (!caleCss) {
-    let numeFisier = path.basename(caleScss, path.extname(caleScss));
-    caleCss = numeFisier + ".css";
-  }
-
-  if (!path.isAbsolute(caleScss)) {
-    caleScss = path.join(obGlobal.folderScss, caleScss);
-  }
-  if (!path.isAbsolute(caleCss)) {
-    caleCss = path.join(obGlobal.folderCss, caleCss);
-  }
-
-  let caleBackupCss = path.join(obGlobal.folderBackup, "resurse", "css");
-  if (!fs.existsSync(caleBackupCss)) {
-    fs.mkdirSync(caleBackupCss, { recursive: true });
-  }
-
-  let numeFisierCss = path.basename(caleCss);
-  if (fs.existsSync(caleCss)) {
-    try {
-      fs.copyFileSync(caleCss, path.join(caleBackupCss, numeFisierCss));
-    } catch (err) {
-      console.log("Eroare la copierea in backup a fisierului CSS:", err);
-    }
-  }
-
-  let rezultat = sass.compile(caleScss, { style: "expanded" });
-  fs.writeFileSync(caleCss, rezultat.css);
-}
-
-let fisiereScss = fs.readdirSync(obGlobal.folderScss);
-for (let fisier of fisiereScss) {
-  if (path.extname(fisier) === ".scss") {
-    compileazaScss(fisier);
-  }
-}
-
-fs.watch(obGlobal.folderScss, function (eveniment, numeFisier) {
-  if (numeFisier && path.extname(numeFisier) === ".scss") {
-    let caleCompleta = path.join(obGlobal.folderScss, numeFisier);
-    if (fs.existsSync(caleCompleta)) {
-      compileazaScss(numeFisier);
-    }
-  }
-});
-
-app.get(["/", "/index", "/home"], function (req, res) {
+app.use(["/", "/index", "/home"], function (req, res) {
   res.render("pagini/index", {
-    ip: req.ip,
-  });
-});
-
-app.get("/despre", function (req, res) {
-  res.render("pagini/despre", {
     ip: req.ip,
   });
 });
@@ -122,41 +44,130 @@ app.get("/favicon.ico", function (req, res) {
   res.sendFile(path.join(__dirname, "resurse/ico/favicon.ico"));
 });
 
-app.get(/^\/resurse\/.*\/$/, function (req, res) {
-  afisareEroare(res, 403);
-});
+function initErori() {
+  let continut = fs
+    .readFileSync(path.join(__dirname, "resurse/json/erori.json"))
+    .toString("utf-8");
+  obGlobal.obErori = JSON.parse(continut);
 
-app.get(/\.ejs$/, function (req, res) {
-  afisareEroare(res, 400);
-});
+  let err_default = obGlobal.obErori.eroare_default;
+  err_default.imagine = path.posix.join(
+    obGlobal.obErori.cale_baza,
+    err_default.imagine,
+  );
+  for (let eroare of obGlobal.obErori.info_erori) {
+    eroare.imagine = path.posix.join(
+      obGlobal.obErori.cale_baza,
+      eroare.imagine,
+    );
+  }
+}
+initErori();
 
-app.get(/^\/\.well-known\/.*/, function (req, res) {
-  res.status(204).end();
-});
-
-app.get(/.*/, function (req, res) {
-  if (path.extname(req.url)) {
-    afisareEroare(res, 404);
-    return;
+function afisareEroare(res, identificator, titlu, text, imagine) {
+  let eroare = obGlobal.obErori.info_erori.find(function (elem) {
+    return elem.identificator == identificator;
+  });
+  if (eroare) {
+    if (eroare.status) res.status(identificator);
+  } else {
+    eroare = obGlobal.obErori.eroare_default;
   }
 
-  res.render(
-    "pagini" + req.url,
-    { ip: req.ip },
-    function (err, rezultatRandare) {
-      if (err) {
-        if (err.message.includes("Failed to lookup view")) {
-          afisareEroare(res, 404);
-        } else {
-          afisareEroare(res);
-        }
-      } else {
-        res.send(rezultatRandare);
-      }
-    },
-  );
+  var titluCustom = titlu || eroare.titlu;
+  var textCustom = text || eroare.text;
+  var imagineCustom = imagine || eroare.imagine;
+
+  res.render("pagini/eroare", {
+    titlu: titluCustom,
+    text: textCustom,
+    imagine: imagineCustom,
+  });
+}
+
+function compileazaScss(caleScss, caleCss) {
+  if (!caleCss) {
+    let numeFisExt = path.basename(caleScss);
+    let numeFis = numeFisExt.split(".")[0];
+    caleCss = numeFis + ".css";
+  }
+
+  if (!path.isAbsolute(caleScss))
+    caleScss = path.join(obGlobal.folderScss, caleScss);
+  if (!path.isAbsolute(caleCss))
+    caleCss = path.join(obGlobal.folderCss, caleCss);
+
+  let caleBackup = path.join(obGlobal.folderBackup, "resurse/css");
+  if (!fs.existsSync(caleBackup)) {
+    fs.mkdirSync(caleBackup, { recursive: true });
+  }
+
+  let numeFisCss = path.basename(caleCss);
+  if (fs.existsSync(caleCss)) {
+    try {
+      fs.copyFileSync(
+        caleCss,
+        path.join(obGlobal.folderBackup, "resurse/css", numeFisCss),
+      );
+    } catch (err) {
+      console.log("Eroare la copierea in backup:", err);
+    }
+  }
+
+  let rez = sass.compile(caleScss, { sourceMap: true, quietDeps: true });
+  fs.writeFileSync(caleCss, rez.css);
+}
+
+// la pornirea serverului
+vFisiere = fs.readdirSync(obGlobal.folderScss);
+for (let numeFis of vFisiere) {
+  if (path.extname(numeFis) == ".scss") {
+    compileazaScss(numeFis);
+  }
+}
+
+fs.watch(obGlobal.folderScss, function (eveniment, numeFis) {
+  if (eveniment == "change" || eveniment == "rename") {
+    let caleCompleta = path.join(obGlobal.folderScss, numeFis);
+    if (fs.existsSync(caleCompleta)) {
+      compileazaScss(caleCompleta);
+    }
+  }
 });
 
+app.get("/*pagina", function (req, res) {
+  if (req.url.startsWith("/.well-known")) {
+    return res.status(204).end();
+  }
+
+  if (path.extname(req.url) == ".ejs") {
+    afisareEroare(res, 400);
+  } else if (req.url.startsWith("/resurse") && path.extname(req.url) == "") {
+    afisareEroare(res, 403);
+  } else if (path.extname(req.url) != "") {
+    afisareEroare(res, 404);
+  } else {
+    try {
+      res.render("pagini" + req.url, { ip: req.ip }, function (err, rezRandare) {
+        if (err) {
+          if (err.message.startsWith("Failed to lookup view")) {
+            afisareEroare(res, 404);
+          } else {
+            afisareEroare(res);
+          }
+        } else {
+          res.send(rezRandare);
+        }
+      });
+    } catch (err) {
+      if (err.message.startsWith("Cannot find module")) {
+        afisareEroare(res, 404);
+      } else {
+        afisareEroare(res);
+      }
+    }
+  }
+});
 
 app.listen(PORT, function () {
   console.log("Serverul a pornit pe http://localhost:" + PORT);
