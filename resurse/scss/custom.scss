@@ -23,4 +23,42 @@
   $border-width: 2px
 );
 
+$culoare-bulina-range: #e3a857;
+$culoare-track-range: #8b6f4e;
+$marime-bulina-range: 1.5rem;
 
+.form-range {
+  &::-webkit-slider-runnable-track {
+    background-color: $culoare-track-range;
+    height: 0.45rem;
+    border-radius: 0.25rem;
+  }
+
+  &::-webkit-slider-thumb {
+    background-color: $culoare-bulina-range;
+    width: $marime-bulina-range;
+    height: $marime-bulina-range;
+    margin-top: calc(($marime-bulina-range - 0.45rem) / -2);
+    border: 2px solid #2c2017;
+  }
+
+  &::-moz-range-track {
+    background-color: $culoare-track-range;
+    height: 0.45rem;
+    border-radius: 0.25rem;
+  }
+
+  &::-moz-range-thumb {
+    background-color: $culoare-bulina-range;
+    width: $marime-bulina-range;
+    height: $marime-bulina-range;
+    border: 2px solid #2c2017;
+  }
+}
+$btn-border-radius-custom: 10px;
+$btn-border-width-custom: 2px;
+
+.btn {
+  border-radius: $btn-border-radius-custom;
+  border-width: $btn-border-width-custom;
+}

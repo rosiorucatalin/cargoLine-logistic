@@ -681,3 +681,25 @@ hr {
   opacity: 0.55;
   filter: blur(3px);
 }
+
+:root {
+  --culoare-fundal: #1e1610;
+  --culoare-card: #2c2017;
+  --culoare-border: #8b6f4e;
+  --culoare-text: #f3e6d3;
+  --culoare-highlight: #e3a857;
+}
+
+body.light {
+  --culoare-fundal: #f6f1ea;
+  --culoare-card: #ffffff;
+  --culoare-border: #b89b72;
+  --culoare-text: #2c2017;
+  --culoare-highlight: #9e621c;
+}
+
+body {
+  background-color: var(--culoare-fundal);
+  color: var(--culoare-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}

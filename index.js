@@ -3,11 +3,45 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const pg = require("pg");
 
 const app = express();
 const PORT = 8080;
 
 app.set("view engine", "ejs");
+
+app.use(function (req, res, next) {
+  res.locals.optiuniMeniu = obGlobal.optiuniMeniu;
+  next();
+});
+
+const client = new pg.Client({
+  database: "cargoline_db",
+  user: "cargoline_user",
+  password: "cargoline_parola",
+  host: "localhost",
+  port: 5432,
+});
+
+client.connect(function (err) {
+  if (err) {
+    console.log("Eroare de conectare la baza de date: ", err);
+  } else {
+    console.log("Conectare cu succes la baza de date");
+  }
+});
+
+client.query(
+  "SELECT unnest(enum_range(NULL::categ_serviciu)) AS unnest",
+  function (err, rez) {
+    if (err) {
+      console.log("Eroare la incarcare categoriilor:", err);
+    } else {
+      obGlobal.optiuniMeniu = rez.rows;
+      console.log("Categorii incarcate in meniu:", obGlobal.optiuniMeniu);
+    }
+  },
+);
 
 console.log("Folder index.js", __dirname);
 console.log("Folder curent (de lucru)", process.cwd());
@@ -16,6 +50,7 @@ console.log("Cale fisier", __filename);
 obGlobal = {
   obErori: null,
   obImagini: null,
+  optiuniMeniu: [],
   folderScss: path.join(__dirname, "resurse/scss"),
   folderCss: path.join(__dirname, "resurse/css"),
   folderBackup: path.join(__dirname, "backup"),
@@ -35,7 +70,7 @@ app.use(
   express.static(path.join(__dirname, "node_modules/bootstrap/dist")),
 );
 
-app.use(["/", "/index", "/home"], function (req, res) {
+app.get(["/", "/index", "/home"], function (req, res) {
   res.render("pagini/index", {
     ip: req.ip,
     imagini: obtineImaginiGalerie(),
@@ -233,6 +268,94 @@ fs.watch(obGlobal.folderScss, function (eveniment, numeFis) {
       compileazaScss(caleCompleta);
     }
   }
+});
+
+app.get("/produse", function (req, res) {
+  let interogare = "SELECT * FROM servicii_transport";
+  let parametri = [];
+  if (req.query.tip) {
+    interogare += " WHERE categorie = $1";
+    parametri.push(req.query.tip);
+  }
+  interogare += " ORDER BY id";
+
+  client.query(interogare, parametri, function (err, rez) {
+    if (err) {
+      console.log("Eroare interogare /produse:", err);
+      afisareEroare(res, 500, "Eroare la incarcarea serviciilor");
+    } else {
+      let produse = rez.rows;
+
+      let pretMin = produse.length > 0 ? parseFloat(produse[0].pret) : 0;
+      let pretMax = produse.length > 0 ? parseFloat(produse[0].pret) : 0;
+      let subcategorii = [];
+      let vehicule = [];
+      let facilitatiUnice = [];
+      let nrExpres = 0;
+      let nrStandard = 0;
+
+      for (let p of produse) {
+        let pret = parseFloat(p.pret);
+        if (pret < pretMin) pretMin = pret;
+        if (pret > pretMax) pretMax = pret;
+
+        if (!subcategorii.includes(p.subcategorie)) {
+          subcategorii.push(p.subcategorie);
+        }
+        if (!vehicule.includes(p.tip_vehicul)) {
+          vehicule.push(p.tip_vehicul);
+        }
+
+        if (p.livrare_expres) nrExpres++;
+        else nrStandard++;
+
+        let listaFac = p.facilitati.split(",");
+        for (let f of listaFac) {
+          let curat = f.trim();
+          if (curat != "" && !facilitatiUnice.includes(curat)) {
+            facilitatiUnice.push(curat);
+          }
+        }
+      }
+
+      res.render("pagini/produse", {
+        produse: produse,
+        optiuni: obGlobal.optiuniMeniu,
+        tipSelectat: req.query.tip || "toate",
+        pretMin: pretMin,
+        pretMax: pretMax,
+        subcategorii: subcategorii,
+        vehicule: vehicule,
+        facilitatiUnice: facilitatiUnice,
+        nrExpres: nrExpres,
+        nrStandard: nrStandard,
+      });
+    }
+  });
+});
+
+app.get("/produs/:id", function (req, res) {
+  let idProdus = parseInt(req.params.id, 10);
+  if (isNaN(idProdus)) {
+    return afisareEroare(res, 400, "ID produs invalid");
+  }
+
+  client.query(
+    "SELECT * FROM servicii_transport WHERE id = $1",
+    [idProdus],
+    function (err, rez) {
+      if (err) {
+        console.log("Eroare interogare /produs/:id:", err);
+        afisareEroare(res, 500, "Eroare la incarcarea produsului");
+      } else if (rez.rowCount === 0) {
+        afisareEroare(res, 404, "Produs inexistent");
+      } else {
+        res.render("pagini/produs", {
+          prod: rez.rows[0],
+        });
+      }
+    },
+  );
 });
 
 app.get("/*pagina", function (req, res) {

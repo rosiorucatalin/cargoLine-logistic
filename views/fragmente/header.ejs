@@ -1,10 +1,22 @@
 <header>
   <hgroup>
+    
     <h1><span class="fa-solid fa-truck-fast"></span> CargoLine Logistic</h1>
     <p>
       Transport rutier de marfa, grupaj paletizat si expeditii internationale
     </p>
   </hgroup>
+  <div class="form-check form-switch d-flex align-items-center gap-2 theme-switch-wrapper">
+  <i class="fa-solid fa-sun"></i>
+  <input
+    class="form-check-input"
+    type="checkbox"
+    role="switch"
+    id="switch-tema"
+    aria-label="Comută între tema deschisă și cea închisă"
+  />
+  <i class="fa-solid fa-moon"></i>
+</div>
   <nav>
     <label id="hamburger" for="ch-menu">
       <span class="linie"></span>
@@ -26,16 +38,16 @@
         </ul>
       </li>
       <li>
-        <a href="produse">
-          <span class="fa-solid fa-truck"></span>
-          <span class="text-optiune">Servicii si Flota</span>
-        </a>
+        <div>Produse</div>
         <ul>
-          <li><a href="transport-intern">Transport Intern</a></li>
-          <li>
-            <a href="transport-international">Transport Extern</a>
-          </li>
-          <li><a href="transport-frigorific">Transport Frigo</a></li>
+          <li><a href="/produse">Toate</a></li>
+          <% if (locals.optiuniMeniu) { %>
+            <% for (let opt of locals.optiuniMeniu) { %>
+              <li>
+                <a href="/produse?tip=<%= opt.unnest %>"><%= opt.unnest %></a>
+              </li>
+            <% } %>
+          <% } %>
         </ul>
       </li>
       <li>

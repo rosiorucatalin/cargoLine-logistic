@@ -11868,3 +11868,31 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.form-range::-webkit-slider-runnable-track {
+  background-color: #8b6f4e;
+  height: 0.45rem;
+  border-radius: 0.25rem;
+}
+.form-range::-webkit-slider-thumb {
+  background-color: #e3a857;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.525rem;
+  border: 2px solid #2c2017;
+}
+.form-range::-moz-range-track {
+  background-color: #8b6f4e;
+  height: 0.45rem;
+  border-radius: 0.25rem;
+}
+.form-range::-moz-range-thumb {
+  background-color: #e3a857;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid #2c2017;
+}
+
+.btn {
+  border-radius: 10px;
+  border-width: 2px;
+}

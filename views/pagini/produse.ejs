@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <title>Servicii de Transport - CargoLine Logistic</title>
+    <%- include("../fragmente/head.ejs") %>
+    <link rel="stylesheet" href="/resurse/css/produse.css" />
+  </head>
+  <body>
+    <%- include("../fragmente/header.ejs") %>
+
+    <main>
+      <%
+        const luniRo = [
+          "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie",
+          "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+        ];
+        const zileRo = [
+          "Duminica", "Luni", "Marti", "Miercuri", "Joi", "Vineri", "Sambata"
+        ];
+
+        function formateazaDataRo(dataSql) {
+          const d = new Date(dataSql);
+          const zi = d.getDate();
+          const luna = luniRo[d.getMonth()];
+          const an = d.getFullYear();
+          const ziSapt = zileRo[d.getDay()];
+          return `${zi}-${luna}-${an} [${ziSapt}]`;
+        }
+      %>
+
+      <h1>
+        Servicii CargoLine Logistic
+        <% if (locals.tipSelectat && tipSelectat !== "toate") { %>
+          — Categoria: <%= tipSelectat %>
+        <% } %>
+      </h1>
+
+      <!-- 1. SECTIUNEA DE FILTRE (nu este <form>!) -->
+      <section id="sectiune-filtre" class="container-fluid mb-4">
+        <div class="row g-3">
+          <!-- Input 1: text (facilitati - subsir) -->
+          <div class="col-md-4">
+            <label for="inp-facilitate" class="form-label">
+              Caută facilitate (<%= locals.facilitatiUnice.length %> disponibile):
+            </label>
+            <input
+              type="text"
+              id="inp-facilitate"
+              class="form-control"
+              placeholder="ex: <%= locals.facilitatiUnice.slice(0, 3).join(', ') %>"
+            />
+          </div>
+
+          <!-- Input 2: range (pret maxim) -->
+          <div class="col-md-4">
+            <label for="inp-pret" class="form-label">Preț maxim (EUR):</label>
+            <div class="d-flex align-items-center gap-2">
+              <span><%= locals.pretMin %></span>
+              <input
+                type="range"
+                id="inp-pret"
+                class="form-range"
+                min="<%= locals.pretMin %>"
+                max="<%= locals.pretMax %>"
+                step="50"
+                value="<%= locals.pretMax %>"
+              />
+              <span><%= locals.pretMax %> (<span id="val-pret"><%= locals.pretMax %></span>)</span>
+            </div>
+          </div>
+
+          <!-- Input 3: datalist (nume serviciu) -->
+          <div class="col-md-4">
+            <label for="inp-nume" class="form-label">Nume serviciu:</label>
+            <input list="lista-nume" id="inp-nume" class="form-control" placeholder="Alege sau scrie ruta..." />
+            <datalist id="lista-nume">
+              <% for (let prod of locals.produse) { %>
+                <option value="<%= prod.nume %>"></option>
+              <% } %>
+            </datalist>
+          </div>
+
+          <!-- Input 4: grup radio (livrare_expres) -->
+          <div class="col-md-4">
+            <label class="form-label d-block">Livrare expres (24-48h):</label>
+            <div class="btn-group" role="group">
+              <input type="radio" class="btn-check" name="gr-expres" id="expres-oricare" value="toate" checked />
+              <label class="btn btn-outline-primary" for="expres-oricare">Oricare (<%= locals.produse.length %>)</label>
+
+              <input type="radio" class="btn-check" name="gr-expres" id="expres-da" value="true" />
+              <label class="btn btn-outline-primary" for="expres-da">Da (<%= locals.nrExpres %>)</label>
+
+              <input type="radio" class="btn-check" name="gr-expres" id="expres-nu" value="false" />
+              <label class="btn btn-outline-primary" for="expres-nu">Nu (<%= locals.nrStandard %>)</label>
+            </div>
+          </div>
+
+          <!-- Input 5: grup checkbox (subcategorie - toate bifate implicit) -->
+          <div class="col-md-4">
+            <label class="form-label d-block">Subcategorie (acoperire):</label>
+            <div class="d-flex flex-wrap gap-2">
+              <% for (let sub of locals.subcategorii) { %>
+                <input
+                  type="checkbox"
+                  class="btn-check chk-subcateg"
+                  id="sub-<%= sub %>"
+                  value="<%= sub %>"
+                  checked
+                />
+                <label class="btn btn-outline-secondary btn-sm" for="sub-<%= sub %>"><%= sub %></label>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Input 7: select simplu (tip_vehicul) -->
+          <div class="col-md-4">
+            <label for="sel-vehicul" class="form-label">Tip vehicul:</label>
+            <select id="sel-vehicul" class="form-select">
+              <option value="toate" selected>oricare (<%= locals.vehicule.length %> tipuri)</option>
+              <% for (let veh of locals.vehicule) { %>
+                <option value="<%= veh %>"><%= veh %></option>
+              <% } %>
+            </select>
+          </div>
+
+          <!-- Input 6: textarea (cautare in descriere) -->
+          <div class="col-md-6">
+            <div class="form-floating">
+              <textarea
+                id="inp-descriere"
+                class="form-control"
+                placeholder="Caută în descrierea celor <%= locals.produse.length %> servicii"
+                style="height: 100px"
+              ></textarea>
+              <label for="inp-descriere">
+                Cuvinte cheie în descriere (<%= locals.produse.length %> servicii)
+              </label>
+            </div>
+          </div>
+
+          <!-- Input 8: select multiplu (valori pe care NU le doriti din facilitati) -->
+          <div class="col-md-6">
+            <label for="sel-nu-facilitati" class="form-label">Selectați valorile pe care NU le doriți:</label>
+            <select id="sel-nu-facilitati" class="form-select" multiple size="4">
+              <% for (let fac of locals.facilitatiUnice) { %>
+                <option value="<%= fac %>"><%= fac %></option>
+              <% } %>
+            </select>
+          </div>
+        </div>
+
+        <!-- Butoanele de actiune -->
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button id="btn-filtreaza" class="btn btn-primary">
+            <i class="bi bi-funnel"></i> <span class="d-none d-sm-inline">Filtrează</span>
+          </button>
+          <button id="btn-sort-asc" class="btn btn-secondary">
+            <i class="bi bi-sort-up"></i> <span class="d-none d-sm-inline">Sortează ascendent</span>
+          </button>
+          <button id="btn-sort-desc" class="btn btn-secondary">
+            <i class="bi bi-sort-down"></i> <span class="d-none d-sm-inline">Sortează descendent</span>
+          </button>
+          <button id="btn-calculeaza" class="btn btn-info">
+            <i class="bi bi-calculator"></i> <span class="d-none d-sm-inline">Calculează medie preț</span>
+          </button>
+          <button id="btn-reseteaza" class="btn btn-danger">
+            <i class="bi bi-arrow-counterclockwise"></i> <span class="d-none d-sm-inline">Resetează</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. LISTA DE PRODUSE -->
+      <section id="produse">
+        <div class="grid-produse">
+          <% for (let prod of locals.produse) { %>
+            <article id="ar_ent_<%= prod.id %>" class="produs <%= prod.categorie %>">
+              <h2 class="nume-produs">
+                <a href="/produs/<%= prod.id %>"><%= prod.nume %></a>
+              </h2>
+
+              <div class="continut-produs">
+                <!-- Coloana 1: categorie, imagine, descriere -->
+                <div class="col-stanga">
+                  <p class="categorie-produs">
+                    <span class="nume-caract">Categorie:</span>
+                    <span class="val-categorie"><%= prod.categorie %></span>
+                  </p>
+                  <figure>
+                    <a href="/produs/<%= prod.id %>">
+                      <img src="<%= prod.imagine %>" alt="<%= prod.nume %>" />
+                    </a>
+                  </figure>
+                  <p class="descriere-produs"><%= prod.descriere %></p>
+                </div>
+
+                <!-- Coloana 2: caracteristici una sub alta -->
+                <div class="col-dreapta">
+                  <p><span class="nume-caract">Preț (EUR):</span> <span class="val-pret"><%= prod.pret %></span></p>
+                  <p><span class="nume-caract">Subcategorie:</span> <span class="val-subcateg"><%= prod.subcategorie %></span></p>
+                  <p><span class="nume-caract">Tip vehicul:</span> <span class="val-vehicul"><%= prod.tip_vehicul %></span></p>
+                  <p><span class="nume-caract">Facilități:</span> <span class="val-facilitati"><%= prod.facilitati %></span></p>
+                  <p>
+                    <span class="nume-caract">Data lansării:</span>
+                    <time datetime="<%= new Date(prod.data_lansare).toISOString().split('T')[0] %>">
+                      <%= formateazaDataRo(prod.data_lansare) %>
+                    </time>
+                  </p>
+                  <p>
+                    <span class="nume-caract">Livrare expres:</span>
+                    <span class="val-expres"><%= prod.livrare_expres ? "Da" : "Nu" %></span>
+                  </p>
+                </div>
+              </div>
+            </article>
+          <% } %>
+        </div>
+      </section>
+      <p id="info-produse" class="mb-3">
+         Servicii afișate: <strong id="nr-produse"><%= locals.produse.length %></strong>
+      </p>
+
+      <p id="mesaj-gol" class="alert alert-warning" style="display: none;">
+        Nu există servicii care să corespundă filtrelor selectate.
+      </p>
+    </main>
+
+    <%- include("../fragmente/footer.ejs") %>
+    <script src="/resurse/js/produse.js"></script>
+  </body>
+</html>

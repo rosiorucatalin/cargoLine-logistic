@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <title><%= prod.nume %> - CargoLine Logistic</title>
+    <%- include("../fragmente/head.ejs") %>
+    <link rel="stylesheet" href="/resurse/css/produse.css" />
+  </head>
+  <body>
+    <%- include("../fragmente/header.ejs") %>
+
+    <main>
+      <%
+        const luniRo = [
+          "Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie",
+          "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"
+        ];
+        const zileRo = [
+          "Duminica", "Luni", "Marti", "Miercuri", "Joi", "Vineri", "Sambata"
+        ];
+
+        function formateazaDataRo(dataSql) {
+          const d = new Date(dataSql);
+          return `${d.getDate()}-${luniRo[d.getMonth()]}-${d.getFullYear()} [${zileRo[d.getDay()]}]`;
+        }
+      %>
+
+      <section class="produs container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <h1 class="nume-produs mb-0"><%= prod.nume %></h1>
+          <a href="/produse" class="btn btn-outline-secondary btn-sm">Înapoi la toate serviciile</a>
+        </div>
+
+        <div class="continut-produs">
+          <div class="col-stanga">
+            <figure>
+              <img
+                src="<%= prod.imagine %>"
+                alt="<%= prod.nume %>"
+                style="max-width: 100%; height: auto;"
+              />
+            </figure>
+            <p class="descriere-produs mt-3"><%= prod.descriere %></p>
+          </div>
+
+          <div class="col-dreapta">
+            <p><span class="nume-caract">ID serviciu:</span> <%= prod.id %></p>
+            <p><span class="nume-caract">Categorie mare:</span> <%= prod.categorie %></p>
+            <p><span class="nume-caract">Subcategorie (acoperire):</span> <%= prod.subcategorie %></p>
+            <p><span class="nume-caract">Preț orientativ (EUR):</span> <%= prod.pret %></p>
+            <p><span class="nume-caract">Tonaj maxim (tone):</span> <%= prod.tonaj_max %></p>
+            <p><span class="nume-caract">Tip vehicul:</span> <%= prod.tip_vehicul %></p>
+            <p><span class="nume-caract">Facilități incluse:</span> <%= prod.facilitati %></p>
+            <p>
+              <span class="nume-caract">Data lansării în ofertă:</span>
+              <time datetime="<%= new Date(prod.data_lansare).toISOString().split('T')[0] %>">
+                <%= formateazaDataRo(prod.data_lansare) %>
+              </time>
+            </p>
+            <p>
+              <span class="nume-caract">Livrare expres (24–48h):</span>
+              <%= prod.livrare_expres ? "Da" : "Nu" %>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include("../fragmente/footer.ejs") %>
+  </body>
+</html>
