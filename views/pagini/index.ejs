@@ -5,6 +5,7 @@
       CargoLine Logistic - Transport Rutier de Marfa &amp; Expeditii
     </title>
     <%- include("../fragmente/head.ejs") %>
+    <link rel="stylesheet" href="/resurse/css/galerie-animata.css" />
   </head>
   <body>
     <%- include("../fragmente/header.ejs") %>
@@ -251,14 +252,47 @@
       <section id="anunturi" class="zona-grid">
         <h2>Anunturi operationale</h2>
         <p>
-          Program special sarbatori: dispeceratul ramane activ 24/7 pentru
-          cursele express si transporturile frigorifice urgente.
+          Program special sarbatori: echipa de <b>dispecerat transport</b>
+          ramane activa 24/7 pentru cursele express si serviciile de
+          <b>transport intern si international</b> urgente.
         </p>
         <hr class="linie-decorativa" />
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec
-          odio. Praesent libero. Sed cursus ante dapibus diam.
+          Pentru contracte lunare de <b>inchiriere flota</b> si
+          <b>curse regulate saptamanale</b>, solicitati oferta personalizata cu
+          <b>tarife transport rutier</b> preferentiale pentru
+          <b>transport marfa Romania Europa</b>.
         </p>
+      </section>
+
+      <section id="utilizatori-online" class="zona-grid">
+        <h2>Dispeceri si clienti online</h2>
+        <ul>
+          <li>Dispecer Rutier Nord (Activ)</li>
+          <li>Dispecer Extern UE (Activ)</li>
+          <li>Partener Logistic Cluj</li>
+          <li>Reprezentant <b>firma logistica</b> Timisoara</li>
+        </ul>
+      </section>
+
+      <section id="statistici" class="zona-grid">
+        <h2>Statistici flota</h2>
+        <p>Curse finalizate luna aceasta: <b>148</b></p>
+        <p>Rata livrare la timp: <b>99.2%</b></p>
+        <p>
+          Acoperire activa: 14 tari prin <b>curse regulate saptamanale</b> de
+          <b>transport marfa Romania Europa</b>.
+        </p>
+      </section>
+
+      <section id="date-server" class="zona-grid">
+        <h2>Date site si server</h2>
+        <p>Status sistem rezervari: <b>Online</b></p>
+        <p>
+          Actualizare automata pentru disponibilitate <b>inchiriere flota</b> si
+          <b>tarife transport rutier</b>.
+        </p>
+        <p>IP-ul tau: <b><%= locals.ip %></b></p>
       </section>
 
       <section id="utilizatori-online" class="zona-grid">
@@ -289,9 +323,27 @@
         <section id="video-prezentari">
           <h2>Prezentari video din activitatea de transport rutier</h2>
           <div class="container-iframe">
+            <!-- Pune aici ID-ul unui video real de logistica in locul lui aqz-KE-bpKQ -->
+            <div class="taburi-iframe">
+              <a
+                href="https://www.youtube.com/embed/aqz-KE-bpKQ"
+                target="ifr-video"
+                >Prezentare flota camioane</a
+              >
+              <a
+                href="https://www.youtube.com/embed/ScMzIvxBSi4"
+                target="ifr-video"
+                >Transport frigorific</a
+              >
+              <a
+                href="https://www.youtube.com/embed/tgbNymZ7vqY"
+                target="ifr-video"
+                >Incarcare paletizata</a
+              >
+            </div>
             <iframe
               name="ifr-video"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              src="https://www.youtube.com/embed/aqz-KE-bpKQ"
               title="Prezentare video CargoLine Logistic"
               allow="
                 accelerometer;
@@ -303,54 +355,34 @@
               "
               allowfullscreen
             ></iframe>
-
-            <div class="taburi-iframe">
-              <a
-                href="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                target="ifr-video"
-                >Prezentare flota camioane</a
-              >
-              <a
-                href="https://www.youtube.com/embed/aqz-KE-bpKQ"
-                target="ifr-video"
-                >Transport frigorific</a
-              >
-              <a
-                href="https://www.youtube.com/embed/ScMzIvxBSi4"
-                target="ifr-video"
-                >Incarcare paletizata</a
-              >
-            </div>
-            <video
-              id="video-cargoline"
-              controls
-              preload="auto"
-              poster="/resurse/imagini/flota-mare.jpg"
-            >
-              <source
-                src="/resurse/video/prezentare-flota.mp4"
-                type="video/mp4"
-              />
-              <source
-                src="/resurse/video/prezentare-flota.webm"
-                type="video/webm"
-              />
-              <track
-                default
-                src="/resurse/video/subtitrari-ro.vtt"
-                kind="captions"
-                srclang="ro"
-                label="Romana"
-              />
-              <track
-                src="/resurse/video/subtitrari-en.vtt"
-                kind="captions"
-                srclang="en"
-                label="Engleza"
-              />
-              Browserul tau nu suporta redarea video HTML5.
-            </video>
           </div>
+
+          <video
+            id="video-cargoline"
+            controls
+            preload="auto"
+            poster="/resurse/imagini/flota-mare.jpg"
+          >
+            <source
+              src="/resurse/video/prezentare-flota.mp4"
+              type="video/mp4"
+            />
+            
+            <track
+              default
+              src="/resurse/video/subtitrari-ro.vtt"
+              kind="captions"
+              srclang="ro"
+              label="Romana"
+            />
+            <track
+              src="/resurse/video/subtitrari-en.vtt"
+              kind="captions"
+              srclang="en"
+              label="Engleza"
+            />
+            Browserul tau nu suporta redarea video HTML5.
+          </video>
         </section>
 
         <hr class="linie-decorativa" />
@@ -401,6 +433,7 @@
             </p>
           </details>
         </section>
+        <%- include("../fragmente/galerie-animata.ejs") %>
       </div>
     </main>
     <%- include("../fragmente/footer.ejs") %>

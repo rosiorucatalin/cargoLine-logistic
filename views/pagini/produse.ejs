@@ -28,12 +28,12 @@
         }
       %>
 
-      <h1>
+      <h2>
         Servicii CargoLine Logistic
         <% if (locals.tipSelectat && tipSelectat !== "toate") { %>
           — Categoria: <%= tipSelectat %>
         <% } %>
-      </h1>
+      </h2>
 
       <!-- 1. SECTIUNEA DE FILTRE (nu este <form>!) -->
       <section id="sectiune-filtre" class="container-fluid mb-4">
@@ -99,15 +99,17 @@
           <div class="col-md-4">
             <label class="form-label d-block">Subcategorie (acoperire):</label>
             <div class="d-flex flex-wrap gap-2">
-              <% for (let sub of locals.subcategorii) { %>
+              <% for (let sub of locals.subcategorii) {
+                let idSub = "sub-" + sub.toLowerCase().trim().replace(/\s+/g, "-");
+              %>
                 <input
                   type="checkbox"
                   class="btn-check chk-subcateg"
-                  id="sub-<%= sub %>"
+                  id="<%= idSub %>"
                   value="<%= sub %>"
                   checked
                 />
-                <label class="btn btn-outline-secondary btn-sm" for="sub-<%= sub %>"><%= sub %></label>
+                <label class="btn btn-outline-secondary btn-sm" for="<%= idSub %>"><%= sub %></label>
               <% } %>
             </div>
           </div>
@@ -174,9 +176,7 @@
         <div class="grid-produse">
           <% for (let prod of locals.produse) { %>
             <article id="ar_ent_<%= prod.id %>" class="produs <%= prod.categorie %>">
-              <h2 class="nume-produs">
-                <a href="/produs/<%= prod.id %>"><%= prod.nume %></a>
-              </h2>
+          <h2 class="nume-produs mb-0"><%= prod.nume %></h2>
 
               <div class="continut-produs">
                 <!-- Coloana 1: categorie, imagine, descriere -->

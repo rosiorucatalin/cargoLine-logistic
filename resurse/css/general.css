@@ -1,7 +1,5 @@
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -10,14 +8,14 @@ html {
   transition: font-size 0.3s ease;
 }
 
-/* schema cromatica */
 body {
   --culoare-fundal: #120c06;
   --culoare-card: #453524;
   --culoare-border: #786857;
-  --culoare-text-secundar: #aba095;
   --culoare-text-principal: #deb995;
-  --culoare-highlight: #deb995;
+  --culoare-text-secundar: #aba095;
+  --culoare-text: var(--culoare-text-principal);
+  --culoare-highlight: #e3a857;
 
   --spatiere-pagina: 30px;
   --spatiere-grid: 18px;
@@ -27,6 +25,19 @@ body {
   font-family: "Montserrat", sans-serif;
   line-height: 1.6;
   padding: 15px var(--spatiere-pagina);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+body.light {
+  --culoare-fundal: #f6f1ea;
+  --culoare-card: #ffffff;
+  --culoare-border: #b89b72;
+  --culoare-text-principal: #2c2017;
+  --culoare-text-secundar: #5c4632;
+  --culoare-text: var(--culoare-text-principal);
+  --culoare-highlight: #9e621c;
 }
 
 header,
@@ -546,7 +557,7 @@ a:visited {
   color: var(--culoare-text-secundar);
 }
 
-a[href^="http"]::before {
+main a[href^="http"]:not(.taburi-iframe a)::before {
   content: "⮳";
   display: inline-block;
   font-size: 1.5em;
@@ -555,7 +566,7 @@ a[href^="http"]::before {
   transition: color 0.3s;
 }
 
-a[href^="http"]:hover::before {
+main a[href^="http"]:not(.taburi-iframe a):hover::before {
   color: var(--culoare-text-secundar);
 }
 
@@ -673,7 +684,10 @@ hr {
   transform: scaleY(-0.85) skewX(-15deg);
   opacity: 0.35;
   filter: blur(2px);
-  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    filter 0.5s ease;
 }
 
 .container-reflexie:hover .text-reflectat {
@@ -688,18 +702,4 @@ hr {
   --culoare-border: #8b6f4e;
   --culoare-text: #f3e6d3;
   --culoare-highlight: #e3a857;
-}
-
-body.light {
-  --culoare-fundal: #f6f1ea;
-  --culoare-card: #ffffff;
-  --culoare-border: #b89b72;
-  --culoare-text: #2c2017;
-  --culoare-highlight: #9e621c;
-}
-
-body {
-  background-color: var(--culoare-fundal);
-  color: var(--culoare-text);
-  transition: background-color 0.25s ease, color 0.25s ease;
 }

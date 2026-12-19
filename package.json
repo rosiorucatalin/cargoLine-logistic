@@ -12,6 +12,14 @@
   },
   "license": "ISC",
   "author": "Rosioru Catalin",
+  "keywords": [
+    "CargoLine Logistic",
+    "transport marfa",
+    "firma logistica",
+    "expeditii rutiere",
+    "transport intern si international",
+    "inchiriere flota"
+  ],
   "type": "commonjs",
   "main": "index.js",
   "scripts": {

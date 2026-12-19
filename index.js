@@ -10,6 +10,15 @@ const PORT = 8080;
 
 app.set("view engine", "ejs");
 
+const obGlobal = {
+  obErori: null,
+  obImagini: null,
+  optiuniMeniu: [],
+  folderScss: path.join(__dirname, "resurse/scss"),
+  folderCss: path.join(__dirname, "resurse/css"),
+  folderBackup: path.join(__dirname, "backup"),
+};
+
 app.use(function (req, res, next) {
   res.locals.optiuniMeniu = obGlobal.optiuniMeniu;
   next();
@@ -46,15 +55,6 @@ client.query(
 console.log("Folder index.js", __dirname);
 console.log("Folder curent (de lucru)", process.cwd());
 console.log("Cale fisier", __filename);
-
-obGlobal = {
-  obErori: null,
-  obImagini: null,
-  optiuniMeniu: [],
-  folderScss: path.join(__dirname, "resurse/scss"),
-  folderCss: path.join(__dirname, "resurse/css"),
-  folderBackup: path.join(__dirname, "backup"),
-};
 
 vect_foldere = ["temp", "backup", "logs", "fisiere_uploadate"];
 for (let folder of vect_foldere) {
@@ -215,8 +215,7 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
 
 function compileazaScss(caleScss, caleCss) {
   if (!caleCss) {
-    let numeFisExt = path.basename(caleScss);
-    let numeFis = numeFisExt.split(".")[0];
+    let numeFis = path.parse(caleScss).name;
     caleCss = numeFis + ".css";
   }
 
@@ -244,6 +243,9 @@ function compileazaScss(caleScss, caleCss) {
 
   let rez = sass.compile(caleScss, { sourceMap: true, quietDeps: true });
   fs.writeFileSync(caleCss, rez.css);
+  if (rez.sourceMap) {
+    fs.writeFileSync(caleCss + ".map", JSON.stringify(rez.sourceMap));
+  }
 }
 
 let calePartialGalerie = path.join(
@@ -262,7 +264,12 @@ for (let numeFis of vFisiere) {
 }
 
 fs.watch(obGlobal.folderScss, function (eveniment, numeFis) {
-  if (eveniment == "change" || eveniment == "rename") {
+  if (
+    (eveniment == "change" || eveniment == "rename") &&
+    numeFis &&
+    path.extname(numeFis) == ".scss" &&
+    !numeFis.startsWith("_")
+  ) {
     let caleCompleta = path.join(obGlobal.folderScss, numeFis);
     if (fs.existsSync(caleCompleta)) {
       compileazaScss(caleCompleta);
@@ -359,33 +366,34 @@ app.get("/produs/:id", function (req, res) {
 });
 
 app.get("/*pagina", function (req, res) {
-  if (req.url.startsWith("/.well-known")) {
+  if (req.path.startsWith("/.well-known")) {
     return res.status(204).end();
   }
 
-  if (path.extname(req.url) == ".ejs") {
+  if (path.extname(req.path) == ".ejs") {
     afisareEroare(res, 400);
-  } else if (req.url.startsWith("/resurse") && path.extname(req.url) == "") {
+  } else if (req.path.startsWith("/resurse") && path.extname(req.path) == "") {
     afisareEroare(res, 403);
-  } else if (path.extname(req.url) != "") {
+  } else if (path.extname(req.path) != "") {
     afisareEroare(res, 404);
   } else {
     try {
-      res.render(
-        "pagini" + req.url,
-        { ip: req.ip, imagini: obtineImaginiGalerie() },
-        function (err, rezRandare) {
-          if (err) {
-            if (err.message.startsWith("Failed to lookup view")) {
-              afisareEroare(res, 404);
-            } else {
-              afisareEroare(res);
-            }
+      let datePagina = { ip: req.ip };
+      if (req.path == "/galerie") {
+        datePagina.imagini = obtineImaginiGalerie();
+      }
+
+      res.render("pagini" + req.path, datePagina, function (err, rezRandare) {
+        if (err) {
+          if (err.message.startsWith("Failed to lookup view")) {
+            afisareEroare(res, 404);
           } else {
-            res.send(rezRandare);
+            afisareEroare(res);
           }
-        },
-      );
+        } else {
+          res.send(rezRandare);
+        }
+      });
     } catch (err) {
       if (err.message.startsWith("Cannot find module")) {
         afisareEroare(res, 404);

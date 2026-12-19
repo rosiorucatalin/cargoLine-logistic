@@ -8,7 +8,7 @@ window.addEventListener("DOMContentLoaded", function () {
       switchTema.checked = false;
     }
   } else {
-    document.body.classList.add("light");
+    document.body.classList.remove("light");
     if (switchTema) {
       switchTema.checked = true;
     }

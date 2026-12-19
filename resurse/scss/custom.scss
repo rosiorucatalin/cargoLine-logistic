@@ -1,6 +1,8 @@
 @use "../../node_modules/bootstrap/scss/bootstrap.scss" with (
   $primary: #453524,
   $secondary: #786857,
+  $info: #b8843f,
+  $danger: #8b3a2b,
   $body-bg: #120c06,
   $body-color: #deb995,
   $btn-color: #deb995,
@@ -16,11 +18,20 @@
   $border-radius: 0.6rem,
   $border-radius-sm: 0.4rem,
   $border-radius-lg: 0.8rem,
+  $btn-border-radius: 10px,
+  $btn-border-width: 2px,
   $h1-font-size: 1.8rem,
   $h2-font-size: 1.35rem,
   $h3-font-size: 1.1rem,
   $font-family-sans-serif: ("Montserrat", sans-serif),
-  $border-width: 2px
+  $border-width: 2px,
+  $form-range-thumb-width: 1.5rem,
+  $form-range-thumb-height: 1.5rem,
+  $form-range-thumb-bg: #e3a857,
+  $form-range-thumb-border: 2px solid #2c2017,
+  $form-range-track-bg: #8b6f4e,
+  $form-range-track-height: 0.45rem,
+  $form-range-track-border-radius: 0.25rem
 );
 
 $culoare-bulina-range: #e3a857;
